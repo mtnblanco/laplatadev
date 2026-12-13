@@ -6,7 +6,8 @@ window.LPT = {
   links: {
     whatsapp: "https://chat.whatsapp.com/KBEIWzZVi9AJFmRHB5AY4F",
     discord: "https://discord.gg/JUj3E2jKgs",
-    instagram: "#",  // TODO: https://instagram.com/...
+    instagram: "https://www.instagram.com/laplatadev/",
+    x: "https://x.com/laplatadev",
     github: "#",     // TODO: https://github.com/...
     linkedin: "#",   // TODO
     email: "#",      // TODO: mailto:hola@...
