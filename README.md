@@ -29,3 +29,9 @@ python3 -m http.server 4377   # y abrir http://localhost:4377
 - GSAP 3 + ScrollTrigger + SplitText: animaciones de entrada. El scroll es el nativo del navegador.
 
 Mapa: © colaboradores de OpenStreetMap (ODbL).
+
+## Publicación (Vercel)
+- Cada push a `main` se publica solo. `.vercelignore` deja afuera `docs/`, `tools/` y `discord/`.
+- `vercel.json` define la caché: fuentes y librerías por un año (si se reemplazan, cambiarles el nombre), imágenes por una semana y CSS/JS por una hora.
+- Al cambiar CSS o JS, subir el `?v=` en `index.html` para que el cambio se vea al instante.
+
