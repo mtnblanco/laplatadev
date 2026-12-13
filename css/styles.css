@@ -276,7 +276,7 @@ a { color: inherit; }
   .nav { grid-template-columns: 1fr auto auto; gap: 8px; }
   .nav__links { display: none; }   /* el botón Sumate queda visible al lado del menú */
   .nav__burger { display: block; }
-  .hero__grid, .about, .faq-wrap { grid-template-columns: 1fr; }
+  .hero__grid, .about, .faq-wrap { grid-template-columns: minmax(0, 1fr); }
         }
 @media (max-width: 620px) {
   body { font-size: 16px; }
@@ -291,6 +291,8 @@ a { color: inherit; }
 }
 
 [hidden] { display: none !important; }
+/* en pantallas muy angostas la nota manuscrita puede partirse en dos líneas */
+@media (max-width: 360px) { .hero__note { white-space: normal; } }
 
 @media (max-width: 900px) { .sec-head--split { grid-template-columns: 1fr; } }
 @media (max-width: 620px) {
