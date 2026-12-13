@@ -86,7 +86,7 @@
   $$('a[href="#miembros"]').forEach((a) => (a.hidden = !members.length));
   if (members.length) {
     const item = (m, hide) => `<a class="member" href="https://x.com/${encodeURIComponent(m.x)}" target="_blank" rel="noopener"${hide ? ' tabindex="-1" aria-hidden="true"' : ""}>
-      <span class="member__photo" data-ini="${esc(m.x[0].toUpperCase())}"><img src="assets/img/miembros/${encodeURIComponent(m.x)}.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
+      <span class="member__photo" data-ini="${esc(m.x[0].toUpperCase())}"><img src="assets/img/miembros/${encodeURIComponent(m.x)}.webp" alt="" width="240" height="240" loading="lazy" decoding="async" onerror="this.remove()"></span>
       <span class="member__x">@${esc(m.x)}</span>
     </a>`;
     const list = members.map((m) => item(m)).join("");
