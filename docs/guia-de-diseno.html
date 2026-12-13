@@ -62,6 +62,7 @@
 
   /* Bloque "Por qué" */
   .why { border-left: 3px solid var(--brick); padding: 1mm 0 1mm 5mm; margin: 4mm 0 5mm; max-width: 158mm; break-inside: avoid; }
+  .why.long { break-inside: auto; }
   .why > b { display: block; font-variation-settings: var(--v-mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--brick-dark); font-weight: 600; margin-bottom: 1.5mm; }
   .why p:last-child, .why ul:last-child { margin-bottom: 0; }
 
@@ -378,6 +379,7 @@
       <li><strong>Títulos muy pesados y apretados.</strong> A tamaño grande, el peso 850–900 con tracking negativo se lee como un bloque compacto, con presencia de cartel. Abajo de 32 px ese mismo ajuste empasta las letras, por eso no se usa.</li>
       <li><strong>Texto a 17 px e interlineado 1,6.</strong> Un poco más grande que el estándar, para que se lea cómodo en celular sin hacer zoom.</li>
       <li><strong>La manuscrita, una vez por pantalla.</strong> Funciona porque es la excepción. Si se repite, deja de ser una nota y se vuelve ruido.</li>
+      <li><strong>En los títulos, la palabra destacada va en sans.</strong> Peso medio (560) y del mismo color del título, para que el contraste de peso haga el trabajo. Si cada título llevara manuscrita, se rompería la regla anterior.</li>
     </ul>
   </div>
 </section>
@@ -431,10 +433,12 @@
     <tr><td>5</td><td>Preguntas</td><td>Dudas frecuentes con respuestas ciertas</td><td>Siempre</td></tr>
     <tr><td>6</td><td>Sumate</td><td>Llamado final: "Entrar al Discord" y "Unirme por WhatsApp"</td><td>Cuando hay un canal real</td></tr>
   </table>
-  <div class="why"><b>Por qué así</b>
+  <div class="why long"><b>Por qué así</b>
     <ul>
       <li><strong>Una página.</strong> Una comunidad que arranca no tiene tanto para contar. Todo entra en un recorrido corto que termina en sumarse.</li>
       <li><strong>Las secciones se prenden solas.</strong> Los links viven en <code>js/data.js</code>. Si un canal no tiene link real, su botón no aparece. Así nunca hay botones que no llevan a ningún lado.</li>
+      <li><strong>Funciona sin JavaScript.</strong> Encuentros, preguntas y los links de Discord y WhatsApp están en el HTML. Lo ven los buscadores, las vistas previas y quien tenga JavaScript apagado. El JavaScript solo suma la cinta, el plano y las animaciones.</li>
+      <li><strong>El menú sigue a la página.</strong> Miembros, Qué hacemos, Encuentros y Preguntas, en el mismo orden en que aparecen. Se marca la sección visible; en la portada y en Sumate no se marca ninguna.</li>
       <li><strong>"Encuentros" y no "Formatos".</strong> Formato es jerga de organizador. Quien llega quiere saber cómo nos juntamos.</li>
       <li><strong>Sin sección de canales.</strong> Los links a Discord y WhatsApp viven en Sumate y en el pie. Una sección aparte repetía lo mismo con tarjetas.</li>
       <li><strong>Sin tarjetas.</strong> Los grupos se arman con espacio y filetes finos. Las cajas con sombra hacen que todo parezca plantilla.</li>
@@ -451,7 +455,32 @@
     <tr><td>Botón principal</td><td>Fondo ladrillo, texto papel. Uno solo por pantalla.</td></tr>
     <tr><td>Botón secundario</td><td>Contorno de 1,5 px en tinta, fondo transparente.</td></tr>
     <tr><td>Preguntas</td><td>Elemento <code>&lt;details&gt;</code> nativo: funciona sin JavaScript.</td></tr>
-    <tr><td>Foco de teclado</td><td>Contorno de 2 px en ladrillo, siempre visible.</td></tr>
+    <tr><td>Foco de teclado</td><td>Contorno de 2 px en ladrillo; sobre ladrillo y tinta va en papel. Siempre visible.</td></tr>
+    <tr><td>Zonas táctiles</td><td>44 × 44 px como mínimo en mobile: menú, botón Sumate y links del pie.</td></tr>
+    <tr><td>Saltar al contenido</td><td>Primer link de la página, visible solo al navegar con teclado.</td></tr>
+  </table>
+
+  <h3>Compartir el link</h3>
+  <div class="cols" style="grid-template-columns: 1.15fr 1fr; align-items: start">
+    <figure style="margin-top:2mm"><img src="../assets/img/og.jpg" alt="Imagen para compartir de La Plata Dev" style="width:100%;border-radius:2mm;display:block"><figcaption>Imagen para compartir, 1200 × 630. Se genera con <code>tools/og.html</code>.</figcaption></figure>
+    <div>
+      <p>Es lo que se ve al pegar el link en WhatsApp, Discord o X: logo, frase y plano, sobre tinta.</p>
+      <ul>
+        <li>Título: "La Plata Dev · Comunidad tech de La Plata".</li>
+        <li>Descripción igual a la frase de la portada.</li>
+        <li>URL canónica: www.laplata.dev. El dominio de Vercel sirve el mismo sitio y apunta ahí.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Rendimiento</h3>
+  <table>
+    <tr><th style="width:26%">Recurso</th><th>Regla</th></tr>
+    <tr><td>Plano</td><td>Solo en pantallas de 901 px o más. Sus datos (200 KB) se bajan recién ahí y se dibuja con 10 elementos SVG.</td></tr>
+    <tr><td>Fotos de miembros</td><td>WebP de 240 × 240, el doble de su tamaño máximo en pantalla. Carga diferida.</td></tr>
+    <tr><td>Fuente</td><td>Recortada a los caracteres del español (283 KB). Se precarga.</td></tr>
+    <tr><td>Cinta</td><td>Se anima solo mientras está en pantalla.</td></tr>
+    <tr><td>Caché (Vercel)</td><td>Fuentes y librerías, un año; imágenes, una semana; CSS y JS, una hora. Al cambiar CSS o JS se sube el <code>?v=</code>.</td></tr>
   </table>
 </section>
 
@@ -459,7 +488,7 @@
 <section>
   <p class="eyebrow">08 · Aplicación</p>
   <h2>Discord</h2>
-  <p class="lead">Discord es el canal principal; también hay un grupo de WhatsApp. El servidor es simple a propósito: pocos canales, todos con descripción, y la misma identidad que la web.</p>
+  <p class="lead">Discord es el canal principal; también hay un grupo de WhatsApp, que tiene que llamarse igual: La Plata Dev. El servidor es simple a propósito: pocos canales, todos con descripción, y la misma identidad que la web.</p>
   <div class="cols">
     <div>
       <h3 style="margin-top:2mm">Canales</h3>
@@ -544,10 +573,11 @@
   <h2>Decisiones abiertas</h2>
   <p class="lead" style="font-size:9.6pt">Esto no lo resuelve el diseño: lo decide quien organiza la comunidad.</p>
   <ul class="check">
-    <li><strong>Dominio:</strong> registrar laplata.dev (principal) y laplatadev.com.ar (redirección) a nombre de la comunidad.</li>
+    <li><strong>Dominio:</strong> laplata.dev ya está activo. Confirmar que esté registrado a nombre de la comunidad y, si se quiere, sumar laplatadev.com.ar como redirección.</li>
     <li><strong>Usuarios:</strong> confirmar que @laplatadev esté libre en Instagram, X y GitHub.</li>
     <li><strong>Código de conducta:</strong> escribirlo, con alcance, mail de reporte y sanciones, antes del primer encuentro.</li>
     <li><strong>Equipo:</strong> quiénes organizan y moderan, y quién tiene cada rol en Discord.</li>
+    <li><strong>Grupo de WhatsApp:</strong> hoy se llama "La Plata Tech". Renombrarlo a "La Plata Dev".</li>
     <li><strong>Otros canales:</strong> si se suma un mail, Instagram o LinkedIn, se cargan en <code>js/data.js</code> y aparecen solos.</li>
     <li><strong>Sponsors:</strong> qué se acepta, qué no y cómo se muestran.</li>
     <li><strong>Nota manuscrita de la portada:</strong> está en ladrillo a unos 18–22 px, por debajo del tamaño de "texto grande". Pasarla a ladrillo oscuro o agrandarla para cumplir contraste.</li>
