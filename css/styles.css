@@ -105,7 +105,7 @@ a { color: inherit; }
 .btn--line:hover { --bg: var(--ink); --fg: var(--cream); }
 .btn--cream { --bg: var(--cream); --fg: var(--ink); }
 .btn--cream:hover { --bg: var(--paper); }
-.btn--line-light { --bg: transparent; --fg: var(--cream); --bd: rgba(241,235,224,.5); }
+.btn--line-light { --bg: transparent; --fg: var(--paper); --bd: rgba(248,244,236,.7); }   /* papel sobre ladrillo: 4,55:1 */
 .btn--line-light:hover { --bg: var(--cream); --fg: var(--ink); --bd: var(--cream); }
 .btn--sm { padding: 10px 16px 9px; font-size: 0.8rem; font-weight: 600; }
 
