@@ -104,10 +104,11 @@
   matchMedia("(min-width: 901px)").addEventListener("change", (e) => { if (e.matches && !menu.hidden) setMenu(false, false); });
 
   const links = $$(".nav__links a");
+  // se observan todas las secciones: en la portada o en Sumate no queda ningún link marcado
   const io = new IntersectionObserver((ents) => ents.forEach((e) => {
-    if (e.isIntersecting) links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle("is-active", !!e.target.id && a.getAttribute("href") === "#" + e.target.id));
   }), { rootMargin: "-40% 0px -55% 0px" });
-  links.forEach((a) => { const s = $(a.getAttribute("href")); if (s) io.observe(s); });
+  $$("main > section").forEach((s) => io.observe(s));
 
   /* ---------- Cinta: avanza sola y se puede arrastrar ----------
      Se mueve de izquierda a derecha. Con el mouse o el dedo se arrastra para ir
