@@ -20,7 +20,10 @@ python3 -m http.server 4377   # y abrir http://localhost:4377
 - `css/styles.css`: los colores van en `:root`.
 - `index.html`: los textos de las secciones.
 - `tools/build_ciudad.py`: regenera `js/plano-data.js` desde OpenStreetMap.
-- `tools/fetch_avatars.sh`: baja las fotos de perfil de X de los miembros.
+- `tools/fetch_avatars.sh`: baja las fotos de perfil de X de los miembros y las pasa a WebP de 240 px (necesita `cwebp`).
+- `assets/fonts/recursive-latin.woff2` está recortada a los caracteres del español. Si hace falta otro carácter, se vuelve a generar desde la fuente completa con:
+  `python3 -m fontTools.subset Recursive.woff2 --unicodes="U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+20AC,U+2190-2193,U+2212" --layout-features='*' --flavor=woff2 --output-file=assets/fonts/recursive-latin.woff2`
+  y se actualiza el `unicode-range` en `css/fonts.css`.
 
 ## Librerías (en `assets/vendor/`, sin CDN)
 - GSAP 3 + ScrollTrigger + SplitText: animaciones de entrada. El scroll es el nativo del navegador.
