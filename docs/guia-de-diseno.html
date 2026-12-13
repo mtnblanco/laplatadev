@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La Plata Dev · Guía de diseño</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+  :root {
+    --cream: #f1ebe0; --cream-2: #e8e0d1; --paper: #f8f4ec;
+    --ink: #1d1c19; --ink-2: #4a4740; --muted: #8a8478;
+    --line: rgba(29,28,25,.16);
+    --brick: #c2462a; --brick-dark: #9e3520; --forest: #1f3a2c;
+    --v-sans: "MONO" 0, "CASL" 0, "slnt" 0, "CRSV" 0.5;
+    --v-mono: "MONO" 1, "CASL" 0, "slnt" 0, "CRSV" 0;
+    --v-hand: "MONO" 0, "CASL" 1, "slnt" -15, "CRSV" 1;
+  }
+  @page { size: A4; margin: 18mm 18mm 20mm; background: var(--cream);
+    @bottom-left { content: "La Plata Dev · Guía de diseño"; font: 7.5pt "Recursive", sans-serif; color: #6b665c; }
+    @bottom-right { content: counter(page); font: 7.5pt "Recursive", sans-serif; color: #6b665c; }
+  }
+  @page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: "Recursive", sans-serif;
+    font-variation-settings: var(--v-sans); font-size: 9.6pt; line-height: 1.55; }
+  .mono { font-variation-settings: var(--v-mono); }
+  .hand { font-variation-settings: var(--v-hand); font-weight: 600; color: var(--brick); }
+
+  /* Portada */
+  .cover { page: cover; position: relative; height: 297mm; background: var(--ink); color: var(--cream); overflow: hidden; break-after: page; }
+  .cover svg.plan { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cover svg.plan { -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0,0,0,.8) 52%, rgba(0,0,0,.45) 58%, rgba(0,0,0,.18) 64%, rgba(0,0,0,.05) 69%, transparent 74%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0,0,0,.8) 52%, rgba(0,0,0,.45) 58%, rgba(0,0,0,.18) 64%, rgba(0,0,0,.05) 69%, transparent 74%); }
+  .cover__txt { position: absolute; left: 18mm; right: 18mm; bottom: 22mm; z-index: 1; }
+  .cover__brand { display: flex; align-items: center; gap: 4mm; margin-bottom: 14mm; }
+  .cover__brand svg { width: 14mm; height: 14mm; color: var(--cream); }
+  .cover__brand span { font-weight: 800; font-size: 15pt; letter-spacing: -0.02em; }
+  .cover__brand b { font-variation-settings: var(--v-mono); font-weight: 700; color: var(--brick); }
+  .cover h1 { margin: 0; font-weight: 900; font-size: 52pt; line-height: .92; letter-spacing: -0.045em; }
+  .cover h1 .hand { color: var(--brick); font-weight: 600; letter-spacing: -0.02em; }
+  .cover p { margin: 8mm 0 0; max-width: 120mm; font-size: 11pt; color: #d9d2c4; }
+
+  /* Secciones */
+  section { margin-top: 16mm; }
+  section:first-of-type { margin-top: 0; }
+  section.cont { margin-top: 16mm; }
+  .eyebrow, h2, .lead { break-after: avoid; }
+  .why, .cols, .swatches, .logo-row, .sizes, .specimen { break-inside: avoid; }
+  section > .eyebrow, section > .keep > .eyebrow { padding-top: 5mm; border-top: 2px solid var(--ink); }
+  section:first-of-type .eyebrow { border-top: 0; padding-top: 0; }
+  .keep, .lead { break-inside: avoid; }
+  .eyebrow { max-width: none; padding-top: 0; font-variation-settings: var(--v-mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--brick-dark); margin: 0 0 3mm; }
+  h2 { margin: 0 0 5mm; font-weight: 850; font-size: 26pt; line-height: 1; letter-spacing: -0.035em; }
+  h3 { margin: 8mm 0 2.5mm; font-weight: 800; font-size: 12.5pt; letter-spacing: -0.02em; break-after: avoid; }
+  p { margin: 0 0 3mm; max-width: 158mm; }
+  .lead { font-size: 11.5pt; line-height: 1.45; color: var(--ink); max-width: 150mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5mm; max-width: 158mm; }
+  li { margin-bottom: 1.4mm; }
+  strong { font-weight: 700; }
+  a { color: var(--brick-dark); text-decoration: none; }
+  code { font-variation-settings: var(--v-mono); font-size: .92em; background: rgba(29,28,25,.07); padding: .1em .35em; border-radius: 3px; }
+
+  /* Bloque "Por qué" */
+  .why { border-left: 3px solid var(--brick); padding: 1mm 0 1mm 5mm; margin: 4mm 0 5mm; max-width: 158mm; break-inside: avoid; }
+  .why > b { display: block; font-variation-settings: var(--v-mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--brick-dark); font-weight: 600; margin-bottom: 1.5mm; }
+  .why p:last-child, .why ul:last-child { margin-bottom: 0; }
+
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font-size: 8.6pt; break-inside: auto; }
+  th { text-align: left; font-variation-settings: var(--v-mono); font-weight: 600; font-size: 7pt; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1.5px solid var(--ink); padding: 0 3mm 1.8mm 0; }
+  td { border-bottom: 1px solid var(--line); padding: 2mm 3mm 2mm 0; vertical-align: top; }
+  tr { break-inside: avoid; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+  figure { margin: 4mm 0 6mm; break-inside: avoid; }
+  figcaption { font-size: 7.8pt; color: var(--ink-2); margin-top: 2mm; }
+
+  /* Colores */
+  .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 3mm 0 6mm; }
+  .sw { border-radius: 2mm; overflow: hidden; border: 1px solid var(--line); break-inside: avoid; }
+  .sw i { display: block; height: 18mm; }
+  .sw div { padding: 2.2mm 3mm 2.6mm; background: var(--paper); font-size: 8pt; line-height: 1.35; }
+  .sw div b { display: block; font-size: 9pt; }
+  .sw div span { font-variation-settings: var(--v-mono); color: var(--ink-2); font-size: 7.5pt; }
+
+  /* Tipografía */
+  .specimen { border-top: 1.5px solid var(--ink); padding: 4mm 0; display: grid; grid-template-columns: 34mm 1fr; gap: 6mm; align-items: baseline; break-inside: avoid; }
+  .specimen + .specimen { border-top: 1px solid var(--line); }
+  .specimen .lbl { font-variation-settings: var(--v-mono); font-size: 7.5pt; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+  .specimen .lbl small { display: block; text-transform: none; letter-spacing: 0; margin-top: 1mm; }
+
+  /* Logo */
+  .logo-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+  .logo-tile { height: 36mm; border-radius: 2mm; display: flex; align-items: center; justify-content: center; gap: 2.5mm; border: 1px solid var(--line); }
+  .logo-tile svg { width: 10mm; height: 10mm; }
+  .logo-tile span { font-weight: 800; font-size: 10pt; letter-spacing: -0.02em; }
+  .logo-tile b { font-variation-settings: var(--v-mono); font-weight: 700; }
+  .sizes { display: flex; align-items: flex-end; gap: 8mm; margin-top: 4mm; }
+  .sizes div { text-align: center; font-variation-settings: var(--v-mono); font-size: 7pt; color: var(--ink-2); }
+  .sizes svg { display: block; margin: 0 auto 1.5mm; color: var(--ink); }
+
+  .map-fig { height: 92mm; border-radius: 2mm; overflow: hidden; background: var(--ink); }
+  .map-fig svg { width: 100%; height: 100%; display: block; }
+
+  .check { padding-left: 0; }
+  .check li { list-style: none; position: relative; padding-left: 5mm; }
+  .check li::before { content: "□"; position: absolute; left: 0; font-variation-settings: var(--v-mono); color: var(--brick-dark); }
+  .note { font-size: 8pt; color: var(--ink-2); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 48 48">
+    <g fill="currentColor">
+      <rect x="18" y="3" width="12" height="12" rx="1.5"/><rect x="3" y="18" width="12" height="12" rx="1.5"/>
+      <rect x="33" y="18" width="12" height="12" rx="1.5"/><rect x="18" y="33" width="12" height="12" rx="1.5"/>
+      <path d="M5.26 3H15v9.74ZM3 5.26 12.74 15H3Z"/><path d="M33 3h9.74L33 12.74ZM45 5.26V15h-9.74Z"/>
+      <path d="M3 33h9.74L3 42.74ZM15 35.26V45H5.26Z"/><path d="M35.26 33H45v9.74ZM33 35.26 42.74 45H33Z"/>
+    </g>
+    <path d="M24 16.5 31.5 24 24 31.5 16.5 24Z" fill="var(--mark-accent, #c2462a)"/>
+  </symbol>
+</svg>
+
+<!-- ============ PORTADA ============ -->
+<div class="cover">
+  <svg class="plan" id="coverPlan" aria-hidden="true"></svg>
+  <div class="cover__txt">
+    <div class="cover__brand"><svg viewBox="0 0 48 48"><use href="#mark"/></svg><span>La Plata <b>Dev</b></span></div>
+    <h1>Guía de<br><span class="hand">diseño</span></h1>
+    <p>Logo, color, tipografía, el plano, la web, Discord y la forma de escribir. Qué usamos y por qué.</p>
+  </div>
+</div>
+
+<!-- ============ 1. QUÉ ES ============ -->
+<section>
+  <p class="eyebrow">01 · Punto de partida</p>
+  <h2>Qué es y qué tiene que transmitir</h2>
+  <p class="lead">La Plata Dev es una comunidad abierta y gratuita para la gente que hace tecnología en La Plata y alrededores: meetups, talleres, hackatones y cowork days. La identidad tiene que hacer que se reconozca la ciudad al instante, sin parecer una empresa ni una copia de otra comunidad.</p>
+  <p><strong>A quién le habla:</strong> personas que programan, diseñan o simplemente tienen curiosidad, de cualquier nivel. Desde quien estudia hasta quien trabaja hace años en la industria.</p>
+
+  <h3>Qué tiene que transmitir, en orden</h3>
+  <ol>
+    <li><strong>Es de acá.</strong> El plano de La Plata (la cuadrícula, las diagonales y Plaza Moreno) es el único recurso gráfico propio. Nada de skylines, mates ni íconos genéricos de código.</li>
+    <li><strong>Es abierta.</strong> Entrada gratis y cualquier nivel. El tono invita, no examina.</li>
+    <li><strong>La hace gente.</strong> Una comunidad hecha a pulmón: sobria y cuidada, pero no corporativa.</li>
+    <li><strong>Es seria con los datos.</strong> No se publica nada inventado: ni números de miembros, ni eventos, ni personas, ni sponsors que no existan.</li>
+  </ol>
+  <div class="why"><b>Por qué este orden</b>
+    <p>Si hay que elegir entre dos decisiones, gana la que está más arriba. Lo primero es que se note que es de La Plata, porque es lo único que ninguna otra comunidad puede tener. Lo último no es lo menos importante: es la condición para todo lo demás. Una comunidad que exagera pierde la confianza de la gente que quiere sumar.</p>
+  </div>
+
+  <h3>Principios de diseño</h3>
+  <ol>
+    <li><strong>Todo verificable.</strong> Lo que se dibuja o se escribe tiene que poder chequearse. El plano usa geometría real de OpenStreetMap. No se publican fechas, cifras, personas, eventos ni sponsors sin confirmar.</li>
+    <li><strong>Menos es más.</strong> Un solo recurso gráfico fuerte, el plano, en vez de muchos adornos. Nada de tarjetas con sombra, etiquetas decorativas, leyendas ni textos de relleno.</li>
+    <li><strong>Propio, no prestado.</strong> No se imita la estética de otras comunidades ni de marcas tech. La referencia es la ciudad.</li>
+    <li><strong>Una familia, un sistema.</strong> Una tipografía (Recursive), una paleta corta y una grilla. Cada pieza nueva sale de esas piezas.</li>
+    <li><strong>Comportamiento nativo.</strong> Scroll, enlaces y controles funcionan como el navegador los hace por defecto. Las animaciones son cortas y respetan el movimiento reducido.</li>
+    <li><strong>Legible para todos.</strong> Todo texto cumple contraste WCAG AA. El color nunca es la única forma de transmitir algo.</li>
+  </ol>
+</section>
+
+<!-- ============ 2. REFERENCIAS ============ -->
+<section>
+  <p class="eyebrow">02 · Investigación</p>
+  <h2>Cómo se organizan otras comunidades</h2>
+  <p>Las comunidades locales que funcionan bien tienen equipo con nombre, código de conducta con vía de reporte, un canal principal y un calendario. En las mejores, la identidad sale del lugar o de una cultura propia, nunca de una plantilla. Solo se incluye lo que se leyó en sus sitios.</p>
+
+  <h3>En La Plata</h3>
+  <ul>
+    <li>No apareció ninguna comunidad llamada "La Plata Tech", pero los dominios laplata.tech y laplatatech.com ya están registrados por alguien. Por eso el nombre pasó a ser <strong>La Plata Dev</strong>, con el dominio laplata.dev.</li>
+    <li><a href="https://github.com/laplatajs">LaPlataJS</a> tiene organización en GitHub con un repositorio de charlas, pero no muestra actividad reciente.</li>
+    <li>Hay eventos de marcas, como el <a href="https://luma.com/n8n-i77p">meetup de n8n en La Plata</a>, pero no una comunidad general de la ciudad.</li>
+  </ul>
+
+  <h3>Comunidades revisadas</h3>
+  <table>
+    <tr><th style="width:20%">Comunidad</th><th style="width:15%">Lugar</th><th style="width:20%">Canal principal</th><th>Identidad</th></tr>
+    <tr><td><a href="https://jujuy.dev.ar">JujuyDev</a></td><td>Jujuy</td><td>WhatsApp; eventos en Luma</td><td>La más local: llama, cerros, Tren Solar, voseo</td></tr>
+    <tr><td><a href="https://salta.dev">SaltaDev</a></td><td>Salta</td><td>Discord y WhatsApp; Luma</td><td>"El Hub Tech del Norte Argentino"</td></tr>
+    <tr><td><a href="https://crecimiento.build">Crecimiento</a></td><td>Buenos Aires</td><td>Telegram y newsletter; Luma</td><td>Sol como símbolo, tono de misión, media kit</td></tr>
+    <tr><td><a href="https://sysarmy.com">sysarmy</a></td><td>Argentina, con capítulos</td><td>Discord</td><td>Estética de terminal, tono lúdico</td></tr>
+    <tr><td><a href="https://ac.python.org.ar">Python Argentina</a></td><td>Argentina</td><td>Foro, wiki, IRC</td><td>Sobria, encabezado solo texto</td></tr>
+    <tr><td><a href="https://cordoba.aitinkerers.org">AI Tinkerers Córdoba</a></td><td>Córdoba</td><td>Web propia</td><td>Logo global con variante por ciudad</td></tr>
+    <tr><td><a href="https://codebar.io">codebar</a></td><td>Varias ciudades</td><td>Slack</td><td>Roles claros: estudiantes, coaches, organización</td></tr>
+    <tr><td><a href="https://nottsjs.github.io">NottsJS</a></td><td>Nottingham</td><td>Meetup y lista de correo</td><td>Propuestas de charla por issues de GitHub</td></tr>
+    <tr><td><a href="https://www.meetup.com/en-AU/techmeetup/">TechMeetup</a></td><td>Edimburgo y Glasgow</td><td>Meetup; Luma</td><td>Agenda fija y sponsors nombrados</td></tr>
+    <tr><td><a href="https://cityjsconf.org">CityJS</a></td><td>Varias ciudades</td><td>Web propia</td><td>Mapa ilustrado de las ciudades</td></tr>
+  </table>
+
+  <div class="cols">
+    <div>
+      <h3 style="margin-top:2mm">Qué tomamos</h3>
+      <ol>
+        <li><strong>Equipo con nombre y tareas para sumarse:</strong> organizar, moderar, diseñar, conseguir espacios.</li>
+        <li><strong>Código de conducta antes del primer encuentro,</strong> con alcance, mail de reporte y sanciones.</li>
+        <li><strong>Un solo canal principal.</strong> En Argentina el patrón es WhatsApp o Discord. Elegimos Discord.</li>
+        <li><strong>Propuestas de charla abiertas,</strong> con prioridad para quien habla por primera vez.</li>
+        <li><strong>Gratis y sin nivel mínimo, dicho de entrada.</strong></li>
+        <li><strong>Identidad desde el lugar,</strong> con un solo recurso: el plano.</li>
+      </ol>
+    </div>
+    <div>
+      <h3 style="margin-top:2mm">Qué evitamos</h3>
+      <ul>
+        <li><strong>Copiar frases.</strong> Se reescribieron las que se parecían a las de JujuyDev ("Este lugar puede ser tuyo", "Quiénes la empujan", "Traé tu compu").</li>
+        <li><strong>Prometer frecuencias</strong> que nadie asumió.</li>
+        <li><strong>Perder el dominio.</strong> El de <a href="https://www.technottingham.com/">Tech Nottingham</a> hoy muestra otro sitio. El dominio se registra a nombre de la comunidad, no de una persona.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. LOGO ============ -->
+<section>
+  <p class="eyebrow">03 · Identidad</p>
+  <h2>Logo</h2>
+  <p class="lead">El símbolo es el casco de La Plata reducido a nueve manzanas: cuadrícula, diagonales que convergen al centro y Plaza Moreno como rombo ladrillo. Va con el nombre "La Plata <b class="mono" style="color:var(--brick)">Dev</b>".</p>
+
+  <div class="cols">
+    <figure>
+      <svg viewBox="-6 -6 60 60" width="100%" style="max-height:72mm">
+        <defs><pattern id="g" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M3 0H0V3" fill="none" stroke="#1d1c19" stroke-opacity=".12" stroke-width=".12"/></pattern></defs>
+        <rect x="0" y="0" width="48" height="48" fill="url(#g)" stroke="#1d1c19" stroke-opacity=".35" stroke-width=".2"/>
+        <use href="#mark" width="48" height="48" style="color:#1d1c19"/>
+        <g font-family="Recursive" font-size="2" fill="#9e3520" style="font-variation-settings:'MONO' 1">
+          <text x="24" y="-2" text-anchor="middle">48 unidades</text>
+        </g>
+      </svg>
+      <figcaption>Construcción sobre una grilla de 48 × 48 unidades. Valores del SVG del sitio.</figcaption>
+    </figure>
+    <div>
+      <h3 style="margin-top:2mm">Construcción</h3>
+      <table>
+        <tr><th>Elemento</th><th>Unidades</th><th>Proporción</th></tr>
+        <tr><td>Margen exterior</td><td>3</td><td>1/16</td></tr>
+        <tr><td>Manzana</td><td>12 × 12, radio 1,5</td><td>1/4</td></tr>
+        <tr><td>Calle</td><td>3</td><td>1/16</td></tr>
+        <tr><td>Corte diagonal</td><td>3,2 de ancho</td><td>≈ 1/15</td></tr>
+        <tr><td>Rombo central</td><td>15 de diagonal</td><td>≈ 1/3</td></tr>
+      </table>
+      <p class="note">La calle y el corte diagonal tienen casi el mismo ancho a propósito: a cualquier tamaño se leen como el mismo tipo de calle.</p>
+    </div>
+  </div>
+
+  <div class="why"><b>Por qué este símbolo</b>
+    <ul>
+      <li><strong>La ciudad es el logo.</strong> La Plata es una ciudad planificada: cuadrícula, diagonales y una plaza central donde convergen las diagonales 73 y 74. Ese trazado es reconocible para cualquiera que viva acá y nadie más lo puede usar con sentido.</li>
+      <li><strong>Un solo color de acento.</strong> El rombo es lo único en color porque Plaza Moreno es el centro del trazado. El ojo va primero ahí.</li>
+      <li><strong>Geométrico, no ilustrado.</strong> Se dibuja con rectángulos y diagonales sobre una grilla, así que funciona a 16 px, bordado, en sello o recortado en vinilo.</li>
+      <li><strong>Un guiño, no un chiste.</strong> Los cortes en diagonal recuerdan la barra de <code>&lt;/&gt;</code>. Si nadie lo nota, el logo funciona igual.</li>
+    </ul>
+  </div>
+
+  <h3>Versiones y color</h3>
+  <div class="logo-row">
+    <div class="logo-tile" style="background:#f1ebe0;color:#1d1c19"><svg viewBox="0 0 48 48"><use href="#mark"/></svg><span>La Plata <b style="color:#c2462a">Dev</b></span></div>
+    <div class="logo-tile" style="background:#1d1c19;color:#f1ebe0"><svg viewBox="0 0 48 48"><use href="#mark"/></svg><span>La Plata <b style="color:#c2462a">Dev</b></span></div>
+    <div class="logo-tile" style="background:#1f3a2c;color:#f1ebe0"><svg viewBox="0 0 48 48"><use href="#mark"/></svg><span>La Plata <b style="color:#c2462a">Dev</b></span></div>
+    <div class="logo-tile" style="background:#c2462a;color:#f1ebe0;--mark-accent:#f1ebe0"><svg viewBox="0 0 48 48"><use href="#mark"/></svg><span>La Plata <b>Dev</b></span></div>
+  </div>
+  <table style="margin-top:4mm">
+    <tr><th>Versión</th><th>Cuándo se usa</th></tr>
+    <tr><td>Símbolo + nombre, horizontal</td><td>Por defecto: web, encabezados, presentaciones.</td></tr>
+    <tr><td>Símbolo solo</td><td>Avatar de redes y Discord, favicon, stickers.</td></tr>
+    <tr><td>Nombre solo</td><td>Cuando el símbolo ya aparece cerca, en la misma pieza.</td></tr>
+    <tr><td>Una sola tinta</td><td>Sellos, grabado, serigrafía: todo el símbolo, rombo incluido, en el color disponible.</td></tr>
+  </table>
+  <p><strong>Nombre:</strong> "La Plata" en Recursive Sans 800. "Dev" en Recursive Mono 700, en ladrillo. <strong>Área de respeto:</strong> el ancho de una manzana (1/4 del símbolo) libre alrededor. <strong>Tamaño mínimo:</strong> 16 px el símbolo solo; 24 px con nombre; 8 mm impreso.</p>
+  <div class="sizes">
+    <div><svg viewBox="0 0 48 48" width="64" height="64"><use href="#mark"/></svg>64 px</div>
+    <div><svg viewBox="0 0 48 48" width="32" height="32"><use href="#mark"/></svg>32 px</div>
+    <div><svg viewBox="0 0 48 48" width="24" height="24"><use href="#mark"/></svg>24 px</div>
+    <div><svg viewBox="0 0 48 48" width="16" height="16"><use href="#mark"/></svg>16 px</div>
+  </div>
+  <h3>Usos incorrectos</h3>
+  <ul>
+    <li>Girar el símbolo: el rombo deja de leerse como plaza.</li>
+    <li>Cambiar el color del rombo por otro que no sea ladrillo o el color único de la pieza.</li>
+    <li>Sumar sombras, degradados, contornos o efectos 3D. Deformar o redondear más las manzanas.</li>
+    <li>Ponerlo sobre fotos o fondos con poco contraste. Rehacer el nombre con otra tipografía.</li>
+  </ul>
+</section>
+
+<!-- ============ 4. COLOR ============ -->
+<section>
+  <p class="eyebrow">04 · Identidad</p>
+  <h2>Color</h2>
+  <p class="lead">Tres colores principales (crema, tinta y ladrillo) y un verde de apoyo. El ladrillo se usa poco: si todo es ladrillo, nada se destaca.</p>
+
+  <div class="swatches">
+    <div class="sw"><i style="background:#f1ebe0"></i><div><b>Crema</b><span>#F1EBE0</span><br>Fondo principal</div></div>
+    <div class="sw"><i style="background:#1d1c19"></i><div><b>Tinta</b><span>#1D1C19</span><br>Texto, manzanas del plano, símbolo</div></div>
+    <div class="sw"><i style="background:#c2462a"></i><div><b>Ladrillo</b><span>#C2462A</span><br>Rombo, botón principal, acentos grandes</div></div>
+    <div class="sw"><i style="background:#e8e0d1"></i><div><b>Crema 2</b><span>#E8E0D1</span><br>Fondo de secciones alternas</div></div>
+    <div class="sw"><i style="background:#4a4740"></i><div><b>Tinta 2</b><span>#4A4740</span><br>Texto secundario</div></div>
+    <div class="sw"><i style="background:#9e3520"></i><div><b>Ladrillo oscuro</b><span>#9E3520</span><br>Texto chico en acento, hover</div></div>
+    <div class="sw"><i style="background:#f8f4ec"></i><div><b>Papel</b><span>#F8F4EC</span><br>Texto sobre ladrillo</div></div>
+    <div class="sw"><i style="background:#8a8478"></i><div><b>Gris</b><span>#8A8478</span><br>Notas, solo sobre fondos oscuros</div></div>
+    <div class="sw"><i style="background:#1f3a2c"></i><div><b>Bosque</b><span>#1F3A2C</span><br>Una sección oscura, como mucho</div></div>
+  </div>
+
+  <div class="why"><b>Por qué estos colores</b>
+    <ul>
+      <li><strong>Crema y tinta, como un plano impreso.</strong> La identidad gira alrededor del plano de la ciudad. Un fondo de papel con trazo oscuro remite a un plano en papel y se aleja del blanco puro y el modo oscuro de neón que usan casi todas las marcas tech.</li>
+      <li><strong>Ladrillo por la Catedral.</strong> La Catedral, sobre Plaza Moreno, es de ladrillo a la vista. El color del rombo es el color del edificio que está en ese lugar del plano.</li>
+      <li><strong>Bosque por el Bosque.</strong> El verde oscuro remite al Bosque de La Plata, el gran parque de la ciudad. Es de apoyo: se usa para una sección oscura y nunca junto al ladrillo en el mismo bloque.</li>
+      <li><strong>Pocos colores a propósito.</strong> Con un solo acento, el ladrillo siempre marca lo importante: el botón para sumarse, Plaza Moreno, una palabra del título.</li>
+      <li><strong>Cálidos, no fríos.</strong> Todos los neutros tiran a cálido (crema, tinta casi negra pero no pura). Eso da una sensación más humana que el gris azulado típico de software.</li>
+    </ul>
+  </div>
+
+  <h3>Contraste medido</h3>
+  <p>Calculado con la fórmula de WCAG 2. AA pide 4,5:1 para texto normal y 3:1 para texto grande (24 px, o 18,66 px en negrita).</p>
+  <table>
+    <tr><th>Texto</th><th>Fondo</th><th>Contraste</th><th>Uso</th></tr>
+    <tr><td>Tinta</td><td>Crema</td><td>14,4:1</td><td>Cualquier texto</td></tr>
+    <tr><td>Tinta 2</td><td>Crema / Crema 2</td><td>7,8:1 / 7,1:1</td><td>Cualquier texto</td></tr>
+    <tr><td>Ladrillo oscuro</td><td>Crema</td><td>5,9:1</td><td>Cualquier texto</td></tr>
+    <tr><td>Ladrillo</td><td>Crema</td><td>4,2:1</td><td>Solo texto grande y gráficos</td></tr>
+    <tr><td>Papel</td><td>Ladrillo</td><td>4,6:1</td><td>Texto de botones y la sección "Sumate"</td></tr>
+    <tr><td>Crema</td><td>Tinta / Bosque</td><td>14,4:1 / 10,4:1</td><td>Cualquier texto</td></tr>
+    <tr><td>Gris</td><td>Tinta</td><td>4,6:1</td><td>Notas del pie (es su único uso)</td></tr>
+    <tr><td>Gris</td><td>Crema</td><td>3,1:1</td><td>No se usa para texto sobre claro</td></tr>
+  </table>
+  <h3>Reglas</h3>
+  <ul>
+    <li>Un solo color de acento por pieza.</li>
+    <li>Ladrillo en texto chico (menos de 24 px) se cambia por ladrillo oscuro.</li>
+    <li>El gris solo va sobre fondos oscuros. Sobre crema, el texto secundario es Tinta 2.</li>
+  </ul>
+</section>
+
+<!-- ============ 5. TIPOGRAFÍA ============ -->
+<section>
+  <p class="eyebrow">05 · Identidad</p>
+  <h2>Tipografía</h2>
+  <p class="lead">Toda la identidad usa una sola familia: <a href="https://www.recursive.design/">Recursive</a>, una tipografía variable con licencia <a href="https://github.com/arrowtype/recursive">SIL Open Font License 1.1</a>.</p>
+
+  <div class="specimen"><div class="lbl">Sans<small>MONO 0 · CASL 0</small></div><div style="font-size:26pt;font-weight:850;letter-spacing:-0.035em;line-height:1">Una ciudad hecha de cuadras</div></div>
+  <div class="specimen"><div class="lbl">Sans texto<small>400 · 17 px en web</small></div><div style="font-size:10.5pt">En La Plata mucha gente estudia, trabaja o arranca en tecnología y diseño, y no siempre se conoce.</div></div>
+  <div class="specimen"><div class="lbl">Mono<small>MONO 1 · CASL 0</small></div><div class="mono" style="font-size:12pt;font-weight:600">Entrada: Gratis · Nivel: Cualquiera · &lt;/&gt;</div></div>
+  <div class="specimen"><div class="lbl">Manuscrita<small>CASL 1 · slnt −15 · CRSV 1</small></div><div class="hand" style="font-size:22pt">para devs, diseñadores y curiosos</div></div>
+
+  <div class="why"><b>Por qué Recursive</b>
+    <ul>
+      <li><strong>Tres voces en un archivo.</strong> Sus ejes permiten pasar de una sans a una mono y a una casual manuscrita sin cambiar de familia. La mono es la voz de la terminal y el código: dice "tecnología" sin recurrir a íconos.</li>
+      <li><strong>Lo manuscrito trae lo humano.</strong> La voz casual se usa como nota al margen, como alguien que anota a mano sobre el plano. Recuerda que la comunidad la hace gente.</li>
+      <li><strong>Un sistema, no una colección.</strong> Una sola familia hace que todo combine solo. No hace falta decidir qué fuente va con cuál.</li>
+      <li><strong>Liviana y propia.</strong> Es un solo archivo variable servido desde el sitio, sin depender de Google Fonts ni de terceros.</li>
+      <li><strong>Libre.</strong> La licencia OFL permite usarla y modificarla gratis, también en remeras, flyers y stickers.</li>
+      <li><strong>Español completo.</strong> Tiene tildes, ñ y signos de apertura.</li>
+    </ul>
+  </div>
+
+  <h3>Ejes que usamos</h3>
+  <table>
+    <tr><th>Eje</th><th>Rango</th><th>Uso en La Plata Dev</th></tr>
+    <tr><td><code>wght</code></td><td>300 a 1000</td><td>400 en texto, 600 a 700 en énfasis, 800 a 900 en títulos</td></tr>
+    <tr><td><code>MONO</code></td><td>0 a 1</td><td>0 en texto y títulos; 1 en etiquetas, datos y "Dev"</td></tr>
+    <tr><td><code>CASL</code></td><td>0 a 1</td><td>0 casi siempre; 1 solo en la voz manuscrita</td></tr>
+    <tr><td><code>slnt</code></td><td>0 a −15</td><td>0; −15 solo en la voz manuscrita</td></tr>
+    <tr><td><code>CRSV</code></td><td>0, 0,5 o 1</td><td>0,5 (automático) por defecto</td></tr>
+  </table>
+  <h3>Jerarquía en la web</h3>
+  <table>
+    <tr><th>Nivel</th><th>Tamaño</th><th>Peso</th><th>Interlineado</th><th>Tracking</th></tr>
+    <tr><td>Título principal</td><td>58 a 138 px</td><td>900</td><td>0,88</td><td>−0,05 em</td></tr>
+    <tr><td>Título de sección</td><td>37 a 74 px</td><td>850</td><td>1,0</td><td>−0,035 em</td></tr>
+    <tr><td>Subtítulo</td><td>19 a 27 px</td><td>800</td><td>1,1</td><td>−0,02 em</td></tr>
+    <tr><td>Texto</td><td>17 px</td><td>400</td><td>1,6</td><td>0</td></tr>
+    <tr><td>Etiqueta mono</td><td>12 px como mínimo</td><td>600</td><td>1,2</td><td>+0,02 em</td></tr>
+  </table>
+  <div class="why"><b>Por qué estas reglas</b>
+    <ul>
+      <li><strong>Títulos muy pesados y apretados.</strong> A tamaño grande, el peso 850–900 con tracking negativo se lee como un bloque compacto, con presencia de cartel. Abajo de 32 px ese mismo ajuste empasta las letras, por eso no se usa.</li>
+      <li><strong>Texto a 17 px e interlineado 1,6.</strong> Un poco más grande que el estándar, para que se lea cómodo en celular sin hacer zoom.</li>
+      <li><strong>La manuscrita, una vez por pantalla.</strong> Funciona porque es la excepción. Si se repite, deja de ser una nota y se vuelve ruido.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 6. EL PLANO ============ -->
+<section>
+  <p class="eyebrow">06 · Recurso gráfico</p>
+  <h2>El plano</h2>
+  <p class="lead">El plano de la ciudad es la versión grande del logo: el mismo dibujo, con la geometría real. Es el único recurso gráfico de la identidad además del símbolo.</p>
+  <figure>
+    <div class="map-fig"><svg id="bookPlan" aria-hidden="true"></svg></div>
+    <figcaption>La ciudad a sangre alrededor de Plaza Moreno, con datos de OpenStreetMap. Mapa: © colaboradores de OpenStreetMap.</figcaption>
+  </figure>
+  <div class="why"><b>Por qué un plano y no otra cosa</b>
+    <ul>
+      <li><strong>Es inconfundible.</strong> Cualquier platense reconoce las diagonales y la cuadrícula sin leer una palabra. Un skyline, un mate o un ícono de código podrían ser de cualquier ciudad.</li>
+      <li><strong>Es real.</strong> Se arma con datos de OpenStreetMap, no con un dibujo aproximado. Cumple el primer principio: todo verificable.</li>
+      <li><strong>A sangre, sin recorte.</strong> El plano no se recorta con la forma del casco ni va dentro de una tarjeta. La trama sigue hasta el borde, como una ventana sobre la ciudad, y en la web se funde con el fondo con degradados largos para no dejar cortes rectos.</li>
+      <li><strong>Minimalista.</strong> Solo calles, espacios abiertos y Plaza Moreno. Se sacaron caminos internos de plazas y del Bosque porque hacían ruido sin sumar información.</li>
+    </ul>
+  </div>
+  <h3>Cómo se dibuja</h3>
+  <ul>
+    <li><strong>Datos:</strong> calles, plazas y espacios abiertos de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, en una ventana de 8 × 8 km centrada en Plaza Moreno. Se generan con <code>tools/build_ciudad.py</code>.</li>
+    <li><strong>Figura y fondo:</strong> fondo tinta, calles en crema. Las manzanas aparecen solas, igual que en el símbolo.</li>
+    <li><strong>Jerarquía:</strong> calles de 17 m, avenidas de 36 m y diagonales de 34 m de ancho en el dibujo. Son anchos de lectura, no medidas reales.</li>
+    <li><strong>Espacios abiertos</strong> en crema con su forma real. Plaza Moreno en ladrillo. Norte arriba.</li>
+  </ul>
+  <h3>Reglas</h3>
+  <ul>
+    <li>Sin texto encima: ni nombres de calles, ni leyendas, ni flechas.</li>
+    <li>Sin marco, sombra ni silueta del casco: el borde de la pieza es el borde del mapa.</li>
+    <li>Plaza Moreno siempre visible: es lo que lo vuelve La Plata y no cualquier cuadrícula.</li>
+    <li>Crédito obligatorio por la licencia ODbL: en el pie del sitio y en cada pieza impresa, nunca sobre el mapa.</li>
+    <li>Nada inventado: ni lagos, ni árboles, ni recorridos que no salgan de los datos.</li>
+  </ul>
+</section>
+
+<!-- ============ 7. WEB ============ -->
+<section>
+  <p class="eyebrow">07 · Aplicación</p>
+  <h2>La web</h2>
+  <p class="lead">Una sola página, estática y sin build (HTML, CSS y JS). Muestra solo lo que existe: lo que todavía no es real no se publica.</p>
+  <table>
+    <tr><th style="width:6%">#</th><th style="width:18%">Sección</th><th>Contenido</th><th style="width:28%">Se muestra</th></tr>
+    <tr><td>1</td><td>Portada</td><td>Nombre, una frase, botón para sumarse y el plano</td><td>Siempre</td></tr>
+    <tr><td>2</td><td>Qué es</td><td>Para quién es y qué hacemos, en tres ideas</td><td>Siempre</td></tr>
+    <tr><td>3</td><td>Encuentros</td><td>Meetups, talleres, hackatones y cowork days, sin frecuencias</td><td>Siempre</td></tr>
+    <tr><td>4</td><td>Canales</td><td>Dónde se habla</td><td>Con dos canales reales o más</td></tr>
+    <tr><td>5</td><td>Preguntas</td><td>Dudas frecuentes con respuestas ciertas</td><td>Siempre</td></tr>
+    <tr><td>6</td><td>Miembros</td><td>Cinta infinita con foto y usuario de X</td><td>Cuando hay miembros cargados</td></tr>
+    <tr><td>7</td><td>Sumate</td><td>Llamado final con el botón "Entrar al Discord"</td><td>Cuando hay un canal real</td></tr>
+  </table>
+  <div class="why"><b>Por qué así</b>
+    <ul>
+      <li><strong>Una página.</strong> Una comunidad que arranca no tiene tanto para contar. Todo entra en un recorrido corto que termina en sumarse.</li>
+      <li><strong>Las secciones se prenden solas.</strong> Los links viven en <code>js/data.js</code>. Si un canal no tiene link real, su botón no aparece. Así nunca hay botones que no llevan a ningún lado.</li>
+      <li><strong>"Encuentros" y no "Formatos".</strong> Formato es jerga de organizador. Quien llega quiere saber cómo nos juntamos.</li>
+      <li><strong>Sin tarjetas.</strong> Los grupos se arman con espacio y filetes finos. Las cajas con sombra hacen que todo parezca plantilla.</li>
+      <li><strong>Scroll nativo.</strong> El scroll es el del navegador, sin efectos que lo secuestren. Las animaciones de entrada son cortas y se apagan con movimiento reducido.</li>
+      <li><strong>Miembros sin cargos.</strong> Solo foto y usuario, sin "fundador" ni títulos: todos iguales. La cinta pasa de izquierda a derecha y se pausa con el mouse.</li>
+    </ul>
+  </div>
+  <h3>Layout y componentes</h3>
+  <table>
+    <tr><th style="width:26%">Elemento</th><th>Regla</th></tr>
+    <tr><td>Ancho</td><td>1200 px de contenido, margen lateral fluido de 20 a 44 px.</td></tr>
+    <tr><td>Fondos</td><td>Se alternan crema y crema 2 entre secciones; Sumate en ladrillo; pie en tinta.</td></tr>
+    <tr><td>Botón principal</td><td>Fondo ladrillo, texto papel. Uno solo por pantalla.</td></tr>
+    <tr><td>Botón secundario</td><td>Contorno de 1,5 px en tinta, fondo transparente.</td></tr>
+    <tr><td>Preguntas</td><td>Elemento <code>&lt;details&gt;</code> nativo: funciona sin JavaScript.</td></tr>
+    <tr><td>Foco de teclado</td><td>Contorno de 2 px en ladrillo, siempre visible.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 8. DISCORD ============ -->
+<section>
+  <p class="eyebrow">08 · Aplicación</p>
+  <h2>Discord</h2>
+  <p class="lead">Discord es el canal principal. El servidor es simple a propósito: pocos canales, todos con descripción, y la misma identidad que la web.</p>
+  <div class="cols">
+    <div>
+      <h3 style="margin-top:2mm">Canales</h3>
+      <table>
+        <tr><th>Categoría</th><th>Canales</th></tr>
+        <tr><td>Info</td><td>#bienvenida (normas), #anuncios. Solo escribe Organización.</td></tr>
+        <tr><td>Comunidad</td><td>#general, #presentaciones, #proyectos, #laburo, #recursos</td></tr>
+        <tr><td>Encuentros</td><td>#encuentros y el canal de voz "Charla"</td></tr>
+      </table>
+      <h3>Roles</h3>
+      <table>
+        <tr><th>Rol</th><th>Permisos</th></tr>
+        <tr><td>Organización</td><td>Administración</td></tr>
+        <tr><td>Moderación</td><td>Gestionar mensajes, aislar temporalmente, expulsar</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:2mm">Identidad en el servidor</h3>
+      <ul>
+        <li><strong>Ícono:</strong> el símbolo en crema y ladrillo sobre tinta.</li>
+        <li><strong>Mensajes oficiales:</strong> los publica el webhook "La Plata Dev", con el mismo ícono, no una persona.</li>
+        <li><strong>Nombres de canal:</strong> en minúscula, en castellano y sin emojis.</li>
+        <li><strong>Moderación automática:</strong> bloquea mensajes con más de 5 menciones y spam.</li>
+        <li><strong>Modo Comunidad:</strong> notificaciones solo por mención, email verificado y filtro de contenido explícito.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="why"><b>Por qué así</b>
+    <ul>
+      <li><strong>Roles sin color y sin separación.</strong> En la lista de miembros todos se ven iguales. Coincide con la web: no hay jerarquías a la vista, los roles solo cambian permisos.</li>
+      <li><strong>Pocos canales.</strong> Un servidor con muchos canales vacíos parece abandonado. Se abren canales nuevos cuando una charla ya no entra en los existentes.</li>
+      <li><strong>Sin emojis en los nombres.</strong> Se lee más prolijo y es coherente con una identidad sobria.</li>
+      <li><strong>La voz de la comunidad.</strong> Los mensajes oficiales salen como "La Plata Dev" para que se lean como de la comunidad y no de quien los escribió.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 9. VOZ ============ -->
+<section>
+  <p class="eyebrow">09 · Escritura</p>
+  <h2>Voz y escritura</h2>
+  <p class="lead">Hablamos como alguien de La Plata que invita a un amigo: español rioplatense, voseo, frases cortas y sin humo.</p>
+  <div class="cols">
+    <div>
+      <h3 style="margin-top:2mm">Cómo escribimos</h3>
+      <ul>
+        <li><strong>Voseo:</strong> "sumate", "vení", "presentate".</li>
+        <li><strong>Frases cortas.</strong> Un párrafo, una idea.</li>
+        <li><strong>Concreto antes que adjetivos.</strong></li>
+        <li><strong>Inclusivo sin marcas:</strong> "quienes programan", "la gente que diseña".</li>
+        <li><strong>Palabras técnicas solo si hacen falta.</strong></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:2mm">Qué no decimos</h3>
+      <ul>
+        <li><strong>Nada inventado:</strong> ni cifras, ni fechas, ni lugares, ni personas, ni sponsors sin confirmar.</li>
+        <li><strong>Nada que no podamos cumplir:</strong> ninguna frecuencia hasta que alguien la sostenga.</li>
+        <li><strong>Nada prestado:</strong> ni frases de otras comunidades ni lemas de marcas.</li>
+        <li><strong>Nada de exageraciones:</strong> "el mejor", "revolucionario", "ecosistema vibrante".</li>
+      </ul>
+    </div>
+  </div>
+  <div class="why"><b>Por qué esta voz</b>
+    <p>El voseo y las frases cortas hacen que suene a una persona y no a una institución, que es justamente lo que diferencia a una comunidad de una empresa. Prohibir lo inventado protege lo más valioso que tiene una comunidad nueva: que le crean.</p>
+  </div>
+  <h3>Antes y después</h3>
+  <table>
+    <tr><th>En vez de</th><th>Escribimos</th></tr>
+    <tr><td>"En La Plata hay cientos de personas trabajando remoto"</td><td>"En La Plata mucha gente trabaja en tecnología y no se conoce"</td></tr>
+    <tr><td>"Meetups mensuales"</td><td>"Meetups" (la frecuencia se agrega cuando sea real)</td></tr>
+    <tr><td>"Formatos"</td><td>"Encuentros"</td></tr>
+    <tr><td>"Te esperamos en la próxima" (sin próxima confirmada)</td><td>"Entrá, presentate y enterate de los encuentros"</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10. PENDIENTES ============ -->
+<section class="cont">
+  <p class="eyebrow">10 · Pendiente</p>
+  <h2>Decisiones abiertas</h2>
+  <p class="lead" style="font-size:9.6pt">Esto no lo resuelve el diseño: lo decide quien organiza la comunidad.</p>
+  <ul class="check">
+    <li><strong>Dominio:</strong> registrar laplata.dev (principal) y laplatadev.com.ar (redirección) a nombre de la comunidad.</li>
+    <li><strong>Usuarios:</strong> confirmar que @laplatadev esté libre en Instagram, X y GitHub.</li>
+    <li><strong>Código de conducta:</strong> escribirlo, con alcance, mail de reporte y sanciones, antes del primer encuentro.</li>
+    <li><strong>Equipo:</strong> quiénes organizan y moderan, y quién tiene cada rol en Discord.</li>
+    <li><strong>Otros canales:</strong> si se suma WhatsApp o un mail, se cargan en <code>js/data.js</code> y aparecen solos.</li>
+    <li><strong>Sponsors:</strong> qué se acepta, qué no y cómo se muestran.</li>
+    <li><strong>Nota manuscrita de la portada:</strong> está en ladrillo a unos 18–22 px, por debajo del tamaño de "texto grande". Pasarla a ladrillo oscuro o agrandarla para cumplir contraste.</li>
+  </ul>
+</section>
+
+<script>
+  document.querySelectorAll("section").forEach((sec) => {
+    const kids = [...sec.children]; const i = kids.findIndex((k) => k.tagName === "H2");
+    let n = i + 1; while (kids[n] && kids[n].classList.contains("lead")) n++;
+    const group = kids.slice(0, Math.min(n + 1, kids.length));
+    const keep = document.createElement("div"); keep.className = "keep";
+    sec.insertBefore(keep, group[0]); group.forEach((g) => keep.appendChild(g));
+  });
+</script>
+<script src="../js/plano-data.js"></script>
+<script>
+  (function () {
+    const PD = window.PLANO; if (!PD) return;
+    const [x0, y0, x1, y1] = PD.box;
+    const pts = (a) => a.map((p) => p.join(",")).join(" ");
+    const dPath = (a) => "M" + a.map((p) => p.join(",")).join("L");
+    const W = { st: 17, av: 36, dg: 34 };
+    const draw = (svg, box) => {
+      let g = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#1d1c19"/>`;
+      g += `<g fill="#f1ebe0" stroke="#f1ebe0" stroke-width="34" stroke-linejoin="round">${(PD.open || []).map((r) => `<polygon points="${pts(r)}"/>`).join("")}</g>`;
+      g += `<g fill="none" stroke="#f1ebe0" stroke-linecap="round" stroke-linejoin="round">${PD.streets.map((s) => `<path d="${dPath(s.p)}" stroke-width="${W[s.k]}"/>`).join("")}</g>`;
+      g += `<g stroke-width="34" stroke-linejoin="round">${PD.parks.map((p) => `<polygon points="${pts(p.p)}" fill="${p.m ? "#c2462a" : "#f1ebe0"}" stroke="${p.m ? "#c2462a" : "#f1ebe0"}"/>`).join("")}</g>`;
+      svg.setAttribute("viewBox", box || `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
+      svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+      svg.innerHTML = g;
+    };
+    draw(document.getElementById("coverPlan"), "-2600 -2500 5200 7360");
+    draw(document.getElementById("bookPlan"), "-3000 -1500 6000 3000");
+  })();
+</script>
+</body>
+</html>
