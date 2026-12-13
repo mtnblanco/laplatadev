@@ -1,25 +1,48 @@
 <!DOCTYPE html>
-<!-- Genera assets/img/og.jpg (1200 × 630), la imagen que se ve al compartir el link.
-     Uso, con el servidor local corriendo en la raíz del proyecto:
+<!-- Genera assets/img/og.jpg (1200 × 630), la imagen que se ve al compartir el link (opción B, crema como la portada).
+     Con el servidor local corriendo en la raíz del proyecto:
      "Google Chrome" --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=5000 \
        --screenshot=og.png http://localhost:4377/tools/og.html
-     y después: sips -s format jpeg -s formatOptions 85 og.png --out assets/img/og.jpg -->
+     y después: sips -s format jpeg -s formatOptions 85 og.png --out assets/img/og.jpg
+     (las variantes descartadas siguen disponibles con ?v=a y ?v=c) -->
 <html lang="es"><head><meta charset="utf-8">
 <link rel="stylesheet" href="../css/fonts.css">
 <style>
-  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#1d1c19;font-family:"Recursive",sans-serif;font-variation-settings:"MONO" 0,"CASL" 0,"slnt" 0,"CRSV" .5}
-  svg.plan{position:absolute;right:0;top:0;width:520px;height:630px;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 10%,rgba(0,0,0,.5) 22%,rgba(0,0,0,.85) 34%,#000 44%);
-            mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 10%,rgba(0,0,0,.5) 22%,rgba(0,0,0,.85) 34%,#000 44%)}
-  .txt{position:absolute;left:72px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;color:#f1ebe0;width:560px}
-  .brand{display:flex;align-items:center;gap:18px;margin-bottom:44px}
-  .brand svg{width:64px;height:64px;color:#f1ebe0}
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;font-family:"Recursive",sans-serif;font-variation-settings:"MONO" 0,"CASL" 0,"slnt" 0,"CRSV" .5}
+  .mono{font-variation-settings:"MONO" 1,"CASL" 0,"slnt" 0,"CRSV" 0}
+  svg.plan{position:absolute;top:0;height:630px}
+  .brand{display:flex;align-items:center;gap:18px}
+  .brand svg{width:60px;height:60px}
   .brand span{font-weight:800;font-size:30px;letter-spacing:-.02em}
   .brand b{font-variation-settings:"MONO" 1,"CASL" 0,"slnt" 0,"CRSV" 0;font-weight:700;color:#c2462a}
-  h1{margin:0;font-weight:900;font-size:74px;line-height:.92;letter-spacing:-.045em}
-  h1 i{font-style:normal;color:#c2462a}
-  p{margin:28px 0 0;font-size:25px;line-height:1.4;color:#d9d2c4;max-width:520px}
-  p b{color:#f1ebe0;font-weight:700}
+  .foot{position:absolute;left:72px;bottom:52px;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+  /* A: tinta, plano a la derecha */
+  .a{background:#1d1c19;color:#f1ebe0}
+  .a svg.plan{right:0;width:520px;-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.15) 10%,rgba(0,0,0,.5) 22%,rgba(0,0,0,.85) 34%,#000 44%);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.15) 10%,rgba(0,0,0,.5) 22%,rgba(0,0,0,.85) 34%,#000 44%)}
+  .a .txt{position:absolute;left:72px;top:0;bottom:0;width:600px;display:flex;flex-direction:column;justify-content:center}
+  .a h1{margin:44px 0 0;font-weight:900;font-size:70px;line-height:.95;letter-spacing:-.045em}
+  .a h1 i{font-style:normal;color:#c2462a}
+  .a p{margin:26px 0 0;font-size:25px;line-height:1.4;color:#d9d2c4;max-width:520px}
+  .a p b{color:#f1ebe0}
+  .a .brand svg{color:#f1ebe0}
+  /* B: crema, como la portada del sitio */
+  .b{background:#f1ebe0;color:#1d1c19}
+  .b svg.plan{right:0;width:560px;-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.1) 10%,rgba(0,0,0,.45) 24%,rgba(0,0,0,.85) 38%,#000 48%);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.1) 10%,rgba(0,0,0,.45) 24%,rgba(0,0,0,.85) 38%,#000 48%)}
+  .b .txt{position:absolute;left:72px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center}
+  .b .kick{font-size:20px;color:#4a4740;display:flex;align-items:center;gap:12px}
+  .b .kick i{width:12px;height:12px;background:#c2462a;transform:rotate(45deg);display:inline-block}
+  .b h1{margin:18px 0 0;font-weight:900;font-size:128px;line-height:.86;letter-spacing:-.055em}
+  .b h1 i{font-style:normal;color:#c2462a}
+  .b p{margin:30px 0 0;font-size:27px;line-height:1.35;color:#4a4740;max-width:560px}
+  .b p b{color:#1d1c19}
+  /* C: tinta, símbolo grande y texto mínimo (se lee bien aunque la vista previa sea chica) */
+  .c{background:#1d1c19;color:#f1ebe0}
+  .c .mark{position:absolute;left:72px;top:50%;transform:translateY(-50%);width:300px;height:300px;color:#f1ebe0}
+  .c .txt{position:absolute;left:440px;right:72px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+  .c h1{margin:0;font-weight:900;font-size:104px;line-height:.9;letter-spacing:-.05em}
+  .c h1 b{font-variation-settings:"MONO" 1,"CASL" 0,"slnt" 0,"CRSV" 0;font-weight:700;color:#c2462a;letter-spacing:-.02em}
+  .c p{margin:28px 0 0;font-size:30px;line-height:1.3;color:#d9d2c4}
+  .c .foot{left:440px;color:#8a8478}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><symbol id="mark" viewBox="0 0 48 48"><g fill="currentColor">
 <rect x="18" y="3" width="12" height="12" rx="1.5"/><rect x="3" y="18" width="12" height="12" rx="1.5"/>
@@ -27,22 +50,30 @@
 <path d="M5.26 3H15v9.74ZM3 5.26 12.74 15H3Z"/><path d="M33 3h9.74L33 12.74ZM45 5.26V15h-9.74Z"/>
 <path d="M3 33h9.74L3 42.74ZM15 35.26V45H5.26Z"/><path d="M35.26 33H45v9.74ZM33 35.26 42.74 45H33Z"/></g>
 <path d="M24 16.5 31.5 24 24 31.5 16.5 24Z" fill="#c2462a"/></symbol></svg>
-<svg class="plan" id="plan"></svg>
-<div class="txt">
-  <div class="brand"><svg viewBox="0 0 48 48"><use href="#mark"/></svg><span>La Plata <b>Dev</b></span></div>
-  <h1>Comunidad tech<br>de La Plata<i>.</i></h1>
-  <p><b>Meetups, talleres, hackatones y cowork days gratis</b> para devs, diseñadores y curiosos.</p>
-</div>
+<div id="root"></div>
 <script src="../js/plano-data.js"></script>
 <script>
-  const PD = window.PLANO, [x0,y0,x1,y1] = PD.box;
-  const sub = (a,c) => "M"+a.map(p=>p.join(",")).join("L")+(c?"Z":"");
-  const ring = (a) => { let s=0; for(let i=0,n=a.length;i<n;i++){const [xa,ya]=a[i],[xb,yb]=a[(i+1)%n]; s+=xa*yb-xb*ya;} return sub(s<0?a.slice().reverse():a,true); };
-  const W = {st:17,av:36,dg:34}, st={st:[],av:[],dg:[]}; PD.streets.forEach(s=>st[s.k].push(sub(s.p)));
-  let g = `<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="#1d1c19"/>`;
-  g += `<path d="${(PD.open||[]).map(ring).join("")}" fill="#f1ebe0" stroke="#f1ebe0" stroke-width="34" stroke-linejoin="round"/>`;
-  g += Object.keys(st).map(k=>`<path d="${st[k].join("")}" fill="none" stroke="#f1ebe0" stroke-width="${W[k]}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
-  g += `<path d="${PD.parks.filter(p=>!p.m).map(p=>ring(p.p)).join("")}" fill="#f1ebe0" stroke="#f1ebe0" stroke-width="34" stroke-linejoin="round"/>`;
-  g += `<path d="${PD.parks.filter(p=>p.m).map(p=>ring(p.p)).join("")}" fill="#c2462a" stroke="#c2462a" stroke-width="34" stroke-linejoin="round"/>`;
-  const svg = document.getElementById("plan"); svg.setAttribute("viewBox","-1400 -1700 2800 3400"); svg.setAttribute("preserveAspectRatio","xMidYMid slice"); svg.innerHTML = g;
+  const v = new URLSearchParams(location.search).get("v") || "b";
+  document.body.className = v;
+  const brand = `<div class="brand"><svg viewBox="0 0 48 48"><use href="#mark"/></svg><span>La Plata <b>Dev</b></span></div>`;
+  const html = {
+    a: `<svg class="plan" id="plan"></svg><div class="txt">${brand}<h1>Comunidad de desarrolladores de La Plata<i>.</i></h1><p><b>Meetups, talleres, hackatones y cowork days gratis.</b> Y búsquedas de trabajo para devs.</p></div>`,
+    b: `<svg class="plan" id="plan"></svg><div class="txt"><div class="kick mono"><i></i>Comunidad de desarrolladores · La Plata</div><h1>La Plata<br>Dev<i>.</i></h1><p><b>Meetups, talleres, hackatones y cowork days gratis</b> para devs, diseñadores y curiosos.</p></div>`,
+    c: `<svg class="mark" viewBox="0 0 48 48"><use href="#mark"/></svg><div class="txt"><h1>La Plata <b>Dev</b></h1><p>Comunidad de desarrolladores, diseñadores y gente tech de La Plata.</p></div><div class="foot mono">laplata.dev</div>`,
+  }[v];
+  document.getElementById("root").innerHTML = html;
+  const svg = document.getElementById("plan");
+  if (svg) {
+    const PD = window.PLANO, [x0,y0,x1,y1] = PD.box;
+    const sub = (a,c) => "M"+a.map(q=>q.join(",")).join("L")+(c?"Z":"");
+    const ring = (a) => { let s=0; for(let i=0,n=a.length;i<n;i++){const [xa,ya]=a[i],[xb,yb]=a[(i+1)%n]; s+=xa*yb-xb*ya;} return sub(s<0?a.slice().reverse():a,true); };
+    const W = {st:17,av:36,dg:34}, st={st:[],av:[],dg:[]}; PD.streets.forEach(s=>st[s.k].push(sub(s.p)));
+    const ink = "#1d1c19", cream = "#f1ebe0";
+    let g = `<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${ink}"/>`;
+    g += Object.keys(st).map(k=>`<path d="${st[k].join("")}" fill="none" stroke="${cream}" stroke-width="${W[k]}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+    g += `<path d="${PD.parks.filter(q=>!q.m).map(q=>ring(q.p)).join("")}" fill="${cream}" stroke="${cream}" stroke-width="34" stroke-linejoin="round"/>`;
+    g += `<path d="${PD.parks.filter(q=>q.m).map(q=>ring(q.p)).join("")}" fill="#c2462a" stroke="#c2462a" stroke-width="34" stroke-linejoin="round"/>`;
+    svg.setAttribute("viewBox", v === "b" ? "-1500 -1700 3000 3400" : "-1400 -1700 2800 3400");
+    svg.setAttribute("preserveAspectRatio","xMidYMid slice"); svg.innerHTML = g;
+  }
 </script></body></html>
