@@ -269,8 +269,8 @@ a { color: inherit; }
    Responsive
    ========================================================= */
 @media (max-width: 900px) {
-  .nav { grid-template-columns: 1fr auto; }
-  .nav__links, .nav__cta { display: none; }
+  .nav { grid-template-columns: 1fr auto auto; gap: 8px; }
+  .nav__links { display: none; }   /* el botón Sumate queda visible al lado del menú */
   .nav__burger { display: block; }
   .hero__grid, .about, .faq-wrap { grid-template-columns: 1fr; }
         }
