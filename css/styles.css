@@ -173,7 +173,7 @@ a { color: inherit; }
 .plan__svg .ground { fill: var(--ink); }
 .plan__svg .streets path { fill: none; stroke: var(--cream); stroke-linecap: round; stroke-linejoin: round; }
 /* plazas y espacios abiertos con un borde crema: tapan las sendas internas y unen piezas vecinas */
-.plan__svg .park, .plan__svg .open polygon { fill: var(--cream); stroke: var(--cream); stroke-width: 34; stroke-linejoin: round; }
+.plan__svg .park, .plan__svg .open path { fill: var(--cream); stroke: var(--cream); stroke-width: 34; stroke-linejoin: round; }
 .plan__svg .park--moreno { fill: var(--brick); stroke: var(--brick); }
 /* En mobile el plano no aporta y empuja el contenido: se oculta. El logo ya lo representa. */
 @media (max-width: 900px) { .plan { display: none; } }

@@ -34,13 +34,23 @@
   const drawPlan = () => {
     if (!wide.matches || svg.childElementCount) return;
     const [x0, y0, x1, y1] = PD.box;
-    const pts = (a) => a.map((p) => p.join(",")).join(" ");
-    const dPath = (a) => "M" + a.map((p) => p.join(",")).join("L");
+    // Un <path> por tipo en vez de uno por calle: mismo dibujo, ~3.900 nodos menos.
+    const sub = (a, close) => "M" + a.map((p) => p.join(",")).join("L") + (close ? "Z" : "");
+    // Anillos todos en el mismo sentido: si se pisan, se suman en vez de abrir huecos.
+    const ring = (a) => {
+      let area = 0;
+      for (let i = 0, n = a.length; i < n; i++) { const [xa, ya] = a[i], [xb, yb] = a[(i + 1) % n]; area += xa * yb - xb * ya; }
+      return sub(area < 0 ? a.slice().reverse() : a, true);
+    };
     const W_ = { st: 17, av: 36, dg: 34 };
+    const streets = { st: [], av: [], dg: [] };
+    PD.streets.forEach((s) => streets[s.k].push(sub(s.p)));
+    const parks = PD.parks.filter((p) => !p.m).map((p) => ring(p.p)).join("");
+    const moreno = PD.parks.filter((p) => p.m).map((p) => ring(p.p)).join("");
     let g = `<rect class="ground" x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}"/>`;
-    g += `<g class="open">${(PD.open || []).map((r) => `<polygon points="${pts(r)}"/>`).join("")}</g>`;
-    g += `<g class="streets">${PD.streets.map((s) => `<path d="${dPath(s.p)}" stroke-width="${W_[s.k]}"/>`).join("")}</g>`;
-    g += `<g class="parks">${PD.parks.map((p) => `<polygon class="park${p.m ? " park--moreno" : ""}" points="${pts(p.p)}"/>`).join("")}</g>`;
+    g += `<g class="open"><path d="${(PD.open || []).map(ring).join("")}"/></g>`;
+    g += `<g class="streets">${Object.keys(streets).map((k) => `<path d="${streets[k].join("")}" stroke-width="${W_[k]}"/>`).join("")}</g>`;
+    g += `<g class="parks"><path class="park" d="${parks}"/><path class="park park--moreno" d="${moreno}"/></g>`;
     svg.setAttribute("viewBox", `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
     svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
     svg.innerHTML = g;
