@@ -59,6 +59,10 @@ body::before {
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
 ::selection { background: var(--brick); color: var(--paper); }
+/* link para saltar al contenido: aparece solo con teclado */
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 6px; background: var(--ink); color: var(--cream); text-decoration: none; font-weight: 700; }
+.skip:focus { top: 12px; }
+main:focus { outline: none; }
 :focus-visible { outline: 2px solid var(--brick); outline-offset: 3px; border-radius: 4px; }
 /* sobre ladrillo y tinta el anillo ladrillo no se ve: va en papel */
 .final :focus-visible, .footer :focus-visible { outline-color: var(--paper); }
@@ -260,7 +264,7 @@ a { color: inherit; }
 .footer__grid { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 40px; }
 .footer__tag { margin: 22px 0 0; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.03em; line-height: 1.1; }
 .footer__tag .hand { color: #f2a68e; }
-.footer h4 { margin: 0 0 12px; font-size: 0.7rem; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+.footer__label { margin: 0 0 12px; font-size: 0.7rem; text-transform: uppercase; color: var(--muted); font-weight: 400; }
 .footer__grid a:not(.brand) { display: block; padding: 4px 0; text-decoration: none; color: rgba(241,235,224,.8); transition: color .2s; }
 .footer__grid a:not(.brand):hover { color: #f2a68e; }
 .footer__bottom { margin-top: 56px; margin-inline: auto; width: calc(100% - 2 * var(--pad)); max-width: calc(var(--wrap) - 2 * var(--pad)); padding-inline: 0; padding-top: 22px; border-top: 1px solid rgba(241,235,224,.12); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 0.7rem; color: var(--muted); }
