@@ -92,6 +92,10 @@
     const list = members.map((m) => item(m)).join("");
     const copy = members.map((m) => item(m, true)).join("");
     $("#members").innerHTML = `<div class="marquee__track" style="--n:${members.length}">${list}${copy}</div>`;
+    // La cinta se anima solo mientras está en pantalla.
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => $("#members").classList.toggle("is-off", !e.isIntersecting)).observe($("#members"));
+    }
   }
 
   /* ---------- Preguntas ---------- */
