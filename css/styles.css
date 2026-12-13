@@ -230,7 +230,7 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .marquee { -webkit-mask-image: none; mask-image: none; }
   .marquee { cursor: auto; }
-  .marquee__track { width: auto; flex-wrap: wrap; justify-content: center; row-gap: 28px; padding-inline: var(--pad); }
+  .marquee__track { width: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); justify-items: center; row-gap: 28px; padding-inline: var(--pad); }
   .marquee__track [aria-hidden="true"] { display: none; }
 }
 
