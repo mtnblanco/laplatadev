@@ -288,6 +288,9 @@ a { color: inherit; }
 @media (max-width: 900px) { .sec-head--split { grid-template-columns: 1fr; } }
 @media (max-width: 620px) {
   .hero__ctas .btn { flex: 1 1 100%; justify-content: center; }
+  /* el secundario pasa a link de texto: mismo toque, menos peso */
+  .hero .hero__ctas .btn--line { --bd: transparent; margin-top: -6px; text-decoration: underline; text-underline-offset: 4px; }
+  .hero .hero__ctas .btn--line:hover { --bg: transparent; --fg: var(--ink); }
   .format { grid-template-columns: 32px minmax(0, 1fr); gap: 8px 16px; }
   .format p { grid-column: 2; }
 }
