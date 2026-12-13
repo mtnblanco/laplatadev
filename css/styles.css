@@ -60,6 +60,8 @@ img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
 ::selection { background: var(--brick); color: var(--paper); }
 :focus-visible { outline: 2px solid var(--brick); outline-offset: 3px; border-radius: 4px; }
+/* sobre ladrillo y tinta el anillo ladrillo no se ve: va en papel */
+.final :focus-visible, .footer :focus-visible { outline-color: var(--paper); }
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
 
 /* ---------- Voces tipográficas ---------- */
