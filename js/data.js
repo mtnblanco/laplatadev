@@ -21,15 +21,6 @@ window.LPT = {
     { name: "Cowork days", desc: "Un día de trabajo compartido para quienes trabajan remoto y extrañan tener compañeros.", icon: "table" },
   ],
 
-  channels: [
-    { key: "whatsapp", name: "WhatsApp", desc: "El grupo principal: avisos de encuentros, preguntas y búsquedas laborales.", main: true },
-    { key: "discord", name: "Discord", desc: "Canales por tema y ayuda técnica." },
-    { key: "instagram", name: "Instagram", desc: "Fotos de los encuentros." },
-    { key: "github", name: "GitHub", desc: "El código de este sitio. Mandá tu PR." },
-    { key: "linkedin", name: "LinkedIn", desc: "Novedades y oportunidades." },
-  ],
-
-
   // Miembros: usuario de X. La foto se baja con tools/fetch_avatars.sh a assets/img/miembros/.
   members: [
     { x: "msbsblanco" },

@@ -186,8 +186,6 @@ a { color: inherit; }
    ========================================================= */
 .section { padding: clamp(64px, 8vw, 104px) 0; position: relative; }
 .section--alt { background: var(--cream-2); }
-.section--forest { background: var(--forest); color: var(--cream); }
-.section--forest .hand { color: #f2a68e; }
 .sec-head { margin-bottom: clamp(40px, 5vw, 64px); }
 .sec-head--split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 32px; }
 .sec-head__aside { max-width: 36ch; margin: 0; color: var(--ink-2); }
@@ -211,18 +209,6 @@ a { color: inherit; }
 .format p { margin: 0; font-size: 1.05rem; color: var(--ink-2); max-width: 44ch; }
 
 /* Canales */
-.channels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.channel { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px; min-height: 180px; border-radius: var(--r); border: 1px solid rgba(241,235,224,.18); text-decoration: none; transition: background .25s, border-color .25s, transform .4s var(--ease); }
-.channel:hover { background: rgba(241,235,224,.06); border-color: rgba(241,235,224,.5); transform: translateY(-3px); }
-.channel--main { grid-column: 1 / -1; min-height: 230px; background: var(--brick); border-color: var(--brick); flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding-top: 60px; }
-.channel--main:hover { background: var(--brick-dark); border-color: var(--brick-dark); }
-.channel__name { margin-top: auto; font-weight: 850; font-size: 1.6rem; letter-spacing: -0.03em; line-height: 1; }
-.channel--main .channel__name { font-size: clamp(2.8rem, 7vw, 5.4rem); margin: 0; }
-.channel p { margin: 0; font-size: 0.9rem; color: rgba(241,235,224,.75); max-width: 36ch; }
-.channel--main p { color: rgba(248,244,236,.9); font-size: 1.05rem; }
-.channel__arrow { position: absolute; top: 18px; right: 20px; font-size: 1.3rem; transition: transform .3s var(--ease); }
-.channel:hover .channel__arrow { transform: translate(3px, -3px); }
-.channel__tag { position: absolute; top: 20px; left: 22px; font-variation-settings: var(--v-mono); font-size: 0.68rem; text-transform: uppercase; }
 
 /* Red federal */
 
@@ -282,9 +268,6 @@ a { color: inherit; }
 /* =========================================================
    Responsive
    ========================================================= */
-@media (max-width: 1040px) {
-  .channels { grid-template-columns: repeat(2, 1fr); }
-}
 @media (max-width: 900px) {
   .nav { grid-template-columns: 1fr auto; }
   .nav__links, .nav__cta { display: none; }
@@ -294,8 +277,7 @@ a { color: inherit; }
 @media (max-width: 620px) {
   body { font-size: 16px; }
   .blocks { grid-template-columns: 1fr; }
-  .channels { grid-template-columns: 1fr; }
-}
+  }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }

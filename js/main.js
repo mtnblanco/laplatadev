@@ -57,20 +57,6 @@
       <p>${esc(f.desc)}</p>
     </article>`).join("");
 
-  /* ---------- Canales ---------- */
-  const realCh = D.channels.filter((c) => isReal(D.links[c.key]));
-  $("#canales").hidden = realCh.length < 2;
-  $$('a[href="#canales"]').forEach((a) => (a.hidden = realCh.length < 2));
-  $("#channels").innerHTML = realCh.map((c) => {
-    const u = D.links[c.key];
-    return `<a class="channel reveal ${c.main ? "channel--main" : ""}" href="${esc(u || "#")}"${ext(u)}>
-      ${c.main ? '<span class="channel__tag">Canal principal</span>' : ""}
-      <span class="channel__arrow" aria-hidden="true">↗</span>
-      <span class="channel__name">${esc(c.name)}</span>
-      <p>${esc(c.desc)}</p>
-    </a>`;
-  }).join("");
-
   /* ---------- Miembros: cinta infinita de izquierda a derecha ---------- */
   const members = (D.members || []).filter((m) => m.x).map((m) => ({ x: m.x.replace(/^@/, "") }));
   $("#miembros").hidden = !members.length;
