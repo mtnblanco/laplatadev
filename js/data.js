@@ -9,17 +9,8 @@ window.LPT = {
     instagram: "#",  // TODO: https://instagram.com/...
     github: "#",     // TODO: https://github.com/...
     linkedin: "#",   // TODO
-    luma: "#",       // TODO: https://luma.com/...
     email: "#",      // TODO: mailto:hola@...
   },
-
-  // Encuentros: qué es cada uno. Sin frecuencias ni detalles que no estén decididos.
-  formats: [
-    { name: "Meetups", desc: "Charlas cortas de gente de la comunidad y tiempo para conocerse.", icon: "talk" },
-    { name: "Talleres", desc: "Práctica guiada sobre un tema concreto, con la compu abierta.", icon: "laptop" },
-    { name: "Hackatones", desc: "Equipos que arman un prototipo en poco tiempo y lo muestran al final.", icon: "bolt" },
-    { name: "Cowork days", desc: "Un día de trabajo compartido para quienes trabajan remoto y extrañan tener compañeros.", icon: "table" },
-  ],
 
   // Miembros: usuario de X. La foto se baja con tools/fetch_avatars.sh a assets/img/miembros/.
   members: [
@@ -37,11 +28,5 @@ window.LPT = {
     { x: "Nicomlopez" },
     { x: "agustnmsnt" },
     { x: "Ivoccepeda" },
-  ],
-
-  faq: [
-    ["¿Tengo que saber programar?", "No. Es para devs, diseñadores, estudiantes y curiosos. Se viene a aprender."],
-    ["¿Cuánto cuesta?", "Nada. Los encuentros son gratuitos."],
-    ["¿Cómo puedo ayudar?", "Organizando, diseñando o consiguiendo un espacio para los encuentros."],
   ],
 };

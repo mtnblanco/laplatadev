@@ -6,14 +6,14 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const isReal = (u) => u && u !== "#";
-  const ext = (u) => (isReal(u) && /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : "");
 
 
   /* ---------- Links ---------- */
   $$("[data-link]").forEach((a) => {
     const u = D.links[a.dataset.link];
+    // el HTML ya trae los links actuales; esto mantiene a data.js como fuente si se edita
+    a.hidden = !isReal(u);
     if (isReal(u)) { a.href = u; if (/^https?:/.test(u)) { a.target = "_blank"; a.rel = "noopener"; } }
-    else a.hidden = true;
   });
   // columnas del pie que quedaron sin enlaces
   $$(".footer__grid > div").forEach((col) => { const ls = $$("a", col); if (ls.length && ls.every((l) => l.hidden)) col.hidden = true; });
@@ -65,20 +65,6 @@
   };
   if (svg) { drawPlan(); wide.addEventListener("change", drawPlan); }
 
-  /* ---------- Encuentros ---------- */
-  const ICONS = {
-    talk: '<path d="M4 5h16v10H9l-5 4V5z"/>',
-    laptop: '<path d="M5 6h14v9H5zM2 18h20"/>',
-    bolt: '<path d="M13 2 5 13h6l-1 9 8-11h-6l1-9z"/>',
-    table: '<path d="M3 9h18M5 9v10M19 9v10M8 5h8v4H8z"/>',
-  };
-  $("#formats").innerHTML = D.formats.map((f) => `
-    <article class="format reveal">
-      <span class="format__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICONS[f.icon] || ""}</svg></span>
-      <h3>${esc(f.name)}</h3>
-      <p>${esc(f.desc)}</p>
-    </article>`).join("");
-
   /* ---------- Miembros: cinta infinita de izquierda a derecha ---------- */
   const members = (D.members || []).filter((m) => m.x).map((m) => ({ x: m.x.replace(/^@/, "") }));
   $("#miembros").hidden = !members.length;
@@ -94,9 +80,6 @@
     $("#members").innerHTML = `<div class="marquee__track" style="--n:${members.length}">${copy}${list}${copy}</div>`;
     if (!reduce) marquee($("#members"), members.length);
   }
-
-  /* ---------- Preguntas ---------- */
-  $("#faq").innerHTML = D.faq.map(([q, a], i) => `<details class="reveal"${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 
   /* ---------- Nav ---------- */
   const nav = $("#nav");

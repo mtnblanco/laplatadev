@@ -16,9 +16,9 @@ python3 -m http.server 4377   # y abrir http://localhost:4377
 - La guía completa, con el porqué de cada decisión, está en `docs/`.
 
 ## Dónde se edita
-- `js/data.js`: links, encuentros, canales, miembros y preguntas. Un link en `"#"` oculta su botón.
+- `js/data.js`: links y miembros. Un link en `"#"` oculta su botón.
 - `css/styles.css`: los colores van en `:root`.
-- `index.html`: los textos de las secciones.
+- `index.html`: los textos de las secciones, los encuentros y las preguntas.
 - `tools/build_ciudad.py`: regenera `js/plano-data.js` desde OpenStreetMap.
 - `tools/fetch_avatars.sh`: baja las fotos de perfil de X de los miembros y las pasa a WebP de 240 px (necesita `cwebp`).
 - `assets/fonts/recursive-latin.woff2` está recortada a los caracteres del español. Si hace falta otro carácter, se vuelve a generar desde la fuente completa con:
@@ -34,4 +34,3 @@ Mapa: © colaboradores de OpenStreetMap (ODbL).
 - Cada push a `main` se publica solo. `.vercelignore` deja afuera `docs/`, `tools/` y `discord/`.
 - `vercel.json` define la caché: fuentes y librerías por un año (si se reemplazan, cambiarles el nombre), imágenes por una semana y CSS/JS por una hora.
 - Al cambiar CSS o JS, subir el `?v=` en `index.html` para que el cambio se vea al instante.
-
