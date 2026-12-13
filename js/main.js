@@ -91,7 +91,8 @@
     </a>`;
     const list = members.map((m) => item(m)).join("");
     const copy = members.map((m) => item(m, true)).join("");
-    $("#members").innerHTML = `<div class="marquee__track" style="--n:${members.length}">${list}${copy}</div>`;
+    // copia, tanda real y copia: la real arranca a la vista y siempre hay continuidad a los dos lados
+    $("#members").innerHTML = `<div class="marquee__track" style="--n:${members.length}">${copy}${list}${copy}</div>`;
     if (!reduce) marquee($("#members"), members.length);
   }
 
@@ -123,14 +124,14 @@
   function marquee(box, n) {
     const track = box.firstElementChild;
     $$("a, img", track).forEach((el) => el.setAttribute("draggable", "false"));
-    let half = track.scrollWidth / 2;
-    const base = () => half / (n * 3.2);          // px/s, el mismo ritmo que antes
-    let x = -half, v = base(), last = performance.now();
-    let hover = false, drag = null, visible = true, moved = 0;
-    const wrap = () => { x = ((x % half) + half) % half - half; };   // siempre entre -half y 0
+    let w = track.scrollWidth / 3;                 // ancho de una tanda
+    const base = () => w / (n * 3.2);             // px/s, el mismo ritmo que antes
+    let x = -w, v = base(), last = performance.now();
+    let hover = false, focused = false, drag = null, visible = true, moved = 0;
+    const wrap = () => { x = ((x % w) + w) % w - 2 * w; };   // siempre entre -2w y -w (se ve la tanda real)
     const tick = (now) => {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      if (!drag) {
+      if (!drag && !focused) {
         const target = hover ? 0 : base();
         v += (target - v) * (1 - Math.exp(-dt * 2.5));   // el impulso se apaga suave
         x += v * dt; wrap();
@@ -142,13 +143,21 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) start(); }).observe(box);
     }
-    addEventListener("resize", () => { half = track.scrollWidth / 2; wrap(); });
+    addEventListener("resize", () => { w = track.scrollWidth / 3; wrap(); });
 
     box.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
     box.addEventListener("pointerleave", () => { hover = false; });
     // con teclado también se frena, para que el enlace con foco no se escape
-    box.addEventListener("focusin", () => { hover = true; });
-    box.addEventListener("focusout", () => { hover = false; });
+    box.addEventListener("focusin", (e) => {
+      focused = true; v = 0;
+      const a = e.target.closest(".member");
+      if (!a) return;
+      // centra el perfil con foco (puede quedar fuera del rango de wrap: a la izquierda hay una copia)
+      const left = a.getBoundingClientRect().left - track.getBoundingClientRect().left;
+      x = box.clientWidth / 2 - left - a.offsetWidth / 2;
+      track.style.transform = `translate3d(${x}px,0,0)`;
+    });
+    box.addEventListener("focusout", () => { focused = false; });
     box.addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
       drag = { id: e.pointerId, x: e.clientX, t: performance.now() }; moved = 0; v = 0;
