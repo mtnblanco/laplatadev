@@ -92,10 +92,7 @@
     const list = members.map((m) => item(m)).join("");
     const copy = members.map((m) => item(m, true)).join("");
     $("#members").innerHTML = `<div class="marquee__track" style="--n:${members.length}">${list}${copy}</div>`;
-    // La cinta se anima solo mientras está en pantalla.
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([e]) => $("#members").classList.toggle("is-off", !e.isIntersecting)).observe($("#members"));
-    }
+    if (!reduce) marquee($("#members"), members.length);
   }
 
   /* ---------- Preguntas ---------- */
@@ -117,6 +114,73 @@
     if (e.isIntersecting) links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
   }), { rootMargin: "-40% 0px -55% 0px" });
   links.forEach((a) => { const s = $(a.getAttribute("href")); if (s) io.observe(s); });
+
+  /* ---------- Cinta: avanza sola y se puede arrastrar ----------
+     Se mueve de izquierda a derecha. Con el mouse o el dedo se arrastra para ir
+     más rápido (o para atrás); al soltar sigue con impulso y vuelve sola a su
+     velocidad. El trackpad horizontal también la mueve. Con el mouse encima se
+     frena para poder hacer clic, y fuera de pantalla no se anima. */
+  function marquee(box, n) {
+    const track = box.firstElementChild;
+    $$("a, img", track).forEach((el) => el.setAttribute("draggable", "false"));
+    let half = track.scrollWidth / 2;
+    const base = () => half / (n * 3.2);          // px/s, el mismo ritmo que antes
+    let x = -half, v = base(), last = performance.now();
+    let hover = false, drag = null, visible = true, moved = 0;
+    const wrap = () => { x = ((x % half) + half) % half - half; };   // siempre entre -half y 0
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (!drag) {
+        const target = hover ? 0 : base();
+        v += (target - v) * (1 - Math.exp(-dt * 2.5));   // el impulso se apaga suave
+        x += v * dt; wrap();
+      }
+      track.style.transform = `translate3d(${x}px,0,0)`;
+      if (visible) requestAnimationFrame(tick);
+    };
+    const start = () => { last = performance.now(); requestAnimationFrame(tick); };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) start(); }).observe(box);
+    }
+    addEventListener("resize", () => { half = track.scrollWidth / 2; wrap(); });
+
+    box.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
+    box.addEventListener("pointerleave", () => { hover = false; });
+    // con teclado también se frena, para que el enlace con foco no se escape
+    box.addEventListener("focusin", () => { hover = true; });
+    box.addEventListener("focusout", () => { hover = false; });
+    box.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      drag = { id: e.pointerId, x: e.clientX, t: performance.now() }; moved = 0; v = 0;
+      box.classList.add("is-drag");
+    });
+    box.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x, now = performance.now(), dt = Math.max(1, now - drag.t) / 1000;
+      moved += Math.abs(dx);
+      if (moved > 6 && !box.hasPointerCapture(e.pointerId)) box.setPointerCapture(e.pointerId);
+      x += dx; wrap();
+      v = v * 0.6 + (dx / dt) * 0.4;                 // velocidad del gesto, suavizada
+      drag.x = e.clientX; drag.t = now;
+    });
+    const end = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (performance.now() - drag.t > 120) v = 0;   // si frenó antes de soltar, no hay impulso
+      v = Math.max(-2500, Math.min(2500, v));         // tope para que un gesto brusco no la dispare
+      drag = null; box.classList.remove("is-drag");
+    };
+    box.addEventListener("pointerup", end);
+    box.addEventListener("pointercancel", end);
+    // si se arrastró, el soltar no abre el perfil
+    box.addEventListener("click", (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+    // trackpad o rueda horizontal
+    box.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      x -= e.deltaX; wrap(); v = Math.max(-2500, Math.min(2500, -e.deltaX * 8));
+    }, { passive: false });
+    start();
+  }
 
   /* ---------- Animaciones ---------- */
   if (reduce || !window.gsap) return;
