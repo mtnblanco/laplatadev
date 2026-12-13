@@ -135,10 +135,10 @@ a { color: inherit; }
 .nav__links a:hover { background: var(--cream-2); }
 .nav__links a.is-active { background: var(--ink); color: var(--cream); }
 .nav__cta { justify-self: end; }
-.nav__burger { display: none; justify-self: end; width: 42px; height: 42px; border: 0; background: none; position: relative; cursor: pointer; }
+.nav__burger { display: none; justify-self: end; width: 44px; height: 44px; border: 0; background: none; position: relative; cursor: pointer; }
 .nav__burger span { position: absolute; left: 10px; right: 10px; height: 2px; background: var(--ink); transition: transform .3s var(--ease); }
-.nav__burger span:first-child { top: 16px; }
-.nav__burger span:last-child { top: 24px; }
+.nav__burger span:first-child { top: 17px; }
+.nav__burger span:last-child { top: 25px; }
 .nav__burger[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
 .nav__burger[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
 .mobile-menu { position: fixed; inset: 0; z-index: 49; background: var(--cream); display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: var(--pad); }
@@ -280,6 +280,9 @@ a { color: inherit; }
   .nav { grid-template-columns: 1fr auto auto; gap: 8px; }
   .nav__links { display: none; }   /* el botón Sumate queda visible al lado del menú */
   .nav__burger { display: block; }
+  /* zonas táctiles de 44 px en mobile */
+  .nav__cta { min-height: 44px; display: inline-flex; align-items: center; }
+  .footer__grid a:not(.brand) { padding: 10px 0; }
   .hero__grid, .about, .faq-wrap { grid-template-columns: minmax(0, 1fr); }
         }
 @media (max-width: 620px) {
