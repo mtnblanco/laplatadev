@@ -36,6 +36,7 @@ window.LPT = {
     { x: "agustinmancini_" },
     { x: "Nicomlopez" },
     { x: "agustnmsnt" },
+    { x: "Ivoccepeda" },
   ],
 
   faq: [
