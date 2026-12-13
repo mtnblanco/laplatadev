@@ -63,8 +63,8 @@ a { color: inherit; }
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
 
 /* ---------- Voces tipográficas ---------- */
-.mono, .kicker, .hero__meta dt, .plan__readout, .plan__legend, .block__n,
-.link,   font-variation-settings: var(--v-mono);
+.mono, .kicker, .hero__meta dt, .block__n {
+  font-variation-settings: var(--v-mono);
   letter-spacing: 0.02em;
 }
 .hand { font-variation-settings: var(--v-hand); font-weight: 600; color: var(--brick); letter-spacing: -0.01em; }
@@ -79,7 +79,9 @@ a { color: inherit; }
   max-width: 17ch;
   text-wrap: balance;
 }
-.title .hand { font-weight: 560; }
+/* en los títulos la palabra destacada va en sans, peso medio y del color del título:
+   la manuscrita se reserva para una sola nota por pantalla */
+.title .hand { font-variation-settings: var(--v-sans); font-weight: 560; color: inherit; letter-spacing: inherit; }
 .title--xl { font-size: clamp(2.8rem, 8vw, 7rem); max-width: 13ch; }
 
 
