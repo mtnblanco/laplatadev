@@ -8,7 +8,6 @@
   const isReal = (u) => u && u !== "#";
   const ext = (u) => (isReal(u) && /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : "");
 
-  document.documentElement.classList.add("js");
 
   /* ---------- Links ---------- */
   $$("[data-link]").forEach((a) => {
@@ -202,22 +201,23 @@
     start();
   }
 
-  /* ---------- Animaciones ---------- */
-  if (reduce || !window.gsap) return;
+  /* ---------- Animaciones ----------
+     La portada arranca oculta desde el <head> (clase .intro) y acá se revela sin volver a
+     ocultarse. Si GSAP no está o se pidió menos movimiento, se muestra todo sin animar. */
+  const root = document.documentElement;
+  if (reduce || !window.gsap) { root.classList.remove("intro"); return; }
+  root.classList.add("js");   // habilita el estado inicial de .reveal
   gsap.registerPlugin(ScrollTrigger, SplitText);
 
-  document.fonts.ready.then(() => {
-    // Hero
-    const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-    tl.from(".kicker", { y: 12, opacity: 0, duration: 0.8 })
-      .from(".hero__title .line", { yPercent: 60, opacity: 0, duration: 1.1, stagger: 0.1 }, 0.05)
-      .from(".hero__note", { opacity: 0, x: -10, duration: 0.8 }, 0.5)
-      .from(".hero__lead, .hero__ctas, .hero__meta", { y: 16, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.4)
-      .from(".plan", { y: 30, opacity: 0, duration: 1.1 }, 0.2)
-      .from("#planSvg .streets, #planSvg .casco", { opacity: 0, duration: 1 }, 0.4)
-      .from("#planSvg .diags path", { strokeDasharray: (i, el) => el.getTotalLength(), strokeDashoffset: (i, el) => el.getTotalLength(), duration: 1.3, ease: "power2.inOut" }, 0.7)
-      .from("#planSvg .park, #planSvg .bosque", { opacity: 0, duration: 0.6, stagger: 0.01 }, 1.1)
-      .from("#planSvg .lbl, #planSvg .ann, #planSvg .compass, #planSvg .scale", { opacity: 0, duration: 0.6, stagger: 0.02 }, 1.4);
+  // no esperar la fuente más de 300 ms para la entrada
+  Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 300))]).then(() => {
+    const show = { opacity: 1, x: 0, y: 0, yPercent: 0 };
+    const tl = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: () => root.classList.remove("intro") });
+    tl.fromTo(".kicker", { y: 12, opacity: 0 }, { ...show, duration: 0.8 })
+      .fromTo(".hero__title .line", { yPercent: 60, opacity: 0 }, { ...show, duration: 1.1, stagger: 0.1 }, 0.05)
+      .fromTo(".hero__note", { opacity: 0, x: -10 }, { ...show, duration: 0.8 }, 0.5)
+      .fromTo(".hero__lead, .hero__ctas, .hero__meta", { y: 16, opacity: 0 }, { ...show, duration: 0.9, stagger: 0.08 }, 0.4)
+      .from(".plan", { y: 30, opacity: 0, duration: 1.1 }, 0.2);
 
     // Títulos de sección, línea por línea
     $$("[data-split]").forEach((el) => {

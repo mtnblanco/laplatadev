@@ -267,6 +267,10 @@ a { color: inherit; }
 
 /* ---------- Animación (estado inicial; GSAP lo resuelve) ---------- */
 .js .reveal { opacity: 0; transform: translateY(22px); }
+/* portada: oculta hasta que GSAP la revela; si el JS nunca corre, aparece sola a los 2,5 s */
+.intro .kicker, .intro .hero__title .line, .intro .hero__note, .intro .hero__lead, .intro .hero__ctas, .intro .hero__meta {
+  opacity: 0; animation: intro-fallback .01s 2.5s forwards; }
+@keyframes intro-fallback { to { opacity: 1; } }
 .split-line { overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
 
 /* =========================================================
@@ -288,6 +292,7 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
+  .intro .kicker, .intro .hero__title .line, .intro .hero__note, .intro .hero__lead, .intro .hero__ctas, .intro .hero__meta { opacity: 1; }
 }
 
 [hidden] { display: none !important; }
