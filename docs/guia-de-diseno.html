@@ -69,6 +69,8 @@
   th { text-align: left; font-variation-settings: var(--v-mono); font-weight: 600; font-size: 7pt; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1.5px solid var(--ink); padding: 0 3mm 1.8mm 0; }
   td { border-bottom: 1px solid var(--line); padding: 2mm 3mm 2mm 0; vertical-align: top; }
   tr { break-inside: avoid; }
+  table { break-inside: avoid; }
+  table.long { break-inside: auto; }
 
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
   figure { margin: 4mm 0 6mm; break-inside: avoid; }
@@ -174,7 +176,7 @@
   </ul>
 
   <h3>Comunidades revisadas</h3>
-  <table>
+  <table class="long">
     <tr><th style="width:20%">Comunidad</th><th style="width:15%">Lugar</th><th style="width:20%">Canal principal</th><th>Identidad</th></tr>
     <tr><td><a href="https://jujuy.dev.ar">JujuyDev</a></td><td>Jujuy</td><td>WhatsApp; eventos en Luma</td><td>La más local: llama, cerros, Tren Solar, voseo</td></tr>
     <tr><td><a href="https://salta.dev">SaltaDev</a></td><td>Salta</td><td>Discord y WhatsApp; Luma</td><td>"El Hub Tech del Norte Argentino"</td></tr>
@@ -394,6 +396,7 @@
       <li><strong>Es inconfundible.</strong> Cualquier platense reconoce las diagonales y la cuadrícula sin leer una palabra. Un skyline, un mate o un ícono de código podrían ser de cualquier ciudad.</li>
       <li><strong>Es real.</strong> Se arma con datos de OpenStreetMap, no con un dibujo aproximado. Cumple el primer principio: todo verificable.</li>
       <li><strong>A sangre, sin recorte.</strong> El plano no se recorta con la forma del casco ni va dentro de una tarjeta. La trama sigue hasta el borde, como una ventana sobre la ciudad, y en la web se funde con el fondo con degradados largos para no dejar cortes rectos.</li>
+      <li><strong>Solo en pantallas anchas.</strong> En el celular el plano quedaba abajo del texto, empujando el contenido sin aportar información. Ahí se oculta y ni siquiera se dibuja; el logo ya lleva el plano.</li>
       <li><strong>Minimalista.</strong> Solo calles, espacios abiertos y Plaza Moreno. Se sacaron caminos internos de plazas y del Bosque porque hacían ruido sin sumar información.</li>
     </ul>
   </div>
@@ -421,19 +424,19 @@
   <p class="lead">Una sola página, estática y sin build (HTML, CSS y JS). Muestra solo lo que existe: lo que todavía no es real no se publica.</p>
   <table>
     <tr><th style="width:6%">#</th><th style="width:18%">Sección</th><th>Contenido</th><th style="width:28%">Se muestra</th></tr>
-    <tr><td>1</td><td>Portada</td><td>Nombre, una frase, botón para sumarse y el plano</td><td>Siempre</td></tr>
+    <tr><td>1</td><td>Portada</td><td>Nombre, una frase, botón para sumarse y el plano (solo en pantallas anchas)</td><td>Siempre</td></tr>
     <tr><td>2</td><td>Miembros</td><td>"Gente que ya está": cinta infinita con foto y usuario de X</td><td>Cuando hay miembros cargados</td></tr>
     <tr><td>3</td><td>Qué hacemos</td><td>Para quién es y los tres ejes: talento, empleabilidad y encuentros cara a cara</td><td>Siempre</td></tr>
     <tr><td>4</td><td>Encuentros</td><td>Meetups, talleres, hackatones y cowork days, sin frecuencias</td><td>Siempre</td></tr>
-    <tr><td>5</td><td>Canales</td><td>Dónde se habla</td><td>Con dos canales reales o más</td></tr>
-    <tr><td>6</td><td>Preguntas</td><td>Dudas frecuentes con respuestas ciertas</td><td>Siempre</td></tr>
-    <tr><td>7</td><td>Sumate</td><td>Llamado final con el botón "Entrar al Discord"</td><td>Cuando hay un canal real</td></tr>
+    <tr><td>5</td><td>Preguntas</td><td>Dudas frecuentes con respuestas ciertas</td><td>Siempre</td></tr>
+    <tr><td>6</td><td>Sumate</td><td>Llamado final: "Entrar al Discord" y "Unirme por WhatsApp"</td><td>Cuando hay un canal real</td></tr>
   </table>
   <div class="why"><b>Por qué así</b>
     <ul>
       <li><strong>Una página.</strong> Una comunidad que arranca no tiene tanto para contar. Todo entra en un recorrido corto que termina en sumarse.</li>
       <li><strong>Las secciones se prenden solas.</strong> Los links viven en <code>js/data.js</code>. Si un canal no tiene link real, su botón no aparece. Así nunca hay botones que no llevan a ningún lado.</li>
       <li><strong>"Encuentros" y no "Formatos".</strong> Formato es jerga de organizador. Quien llega quiere saber cómo nos juntamos.</li>
+      <li><strong>Sin sección de canales.</strong> Los links a Discord y WhatsApp viven en Sumate y en el pie. Una sección aparte repetía lo mismo con tarjetas.</li>
       <li><strong>Sin tarjetas.</strong> Los grupos se arman con espacio y filetes finos. Las cajas con sombra hacen que todo parezca plantilla.</li>
       <li><strong>Scroll nativo.</strong> El scroll es el del navegador, sin efectos que lo secuestren. Las animaciones de entrada son cortas y se apagan con movimiento reducido.</li>
       <li><strong>Miembros primero.</strong> Lo que más dice de una comunidad es quién ya está. Por eso la cinta de miembros va apenas termina la portada.</li>
@@ -456,7 +459,7 @@
 <section>
   <p class="eyebrow">08 · Aplicación</p>
   <h2>Discord</h2>
-  <p class="lead">Discord es el canal principal. El servidor es simple a propósito: pocos canales, todos con descripción, y la misma identidad que la web.</p>
+  <p class="lead">Discord es el canal principal; también hay un grupo de WhatsApp. El servidor es simple a propósito: pocos canales, todos con descripción, y la misma identidad que la web.</p>
   <div class="cols">
     <div>
       <h3 style="margin-top:2mm">Canales</h3>
@@ -545,7 +548,7 @@
     <li><strong>Usuarios:</strong> confirmar que @laplatadev esté libre en Instagram, X y GitHub.</li>
     <li><strong>Código de conducta:</strong> escribirlo, con alcance, mail de reporte y sanciones, antes del primer encuentro.</li>
     <li><strong>Equipo:</strong> quiénes organizan y moderan, y quién tiene cada rol en Discord.</li>
-    <li><strong>Otros canales:</strong> si se suma WhatsApp o un mail, se cargan en <code>js/data.js</code> y aparecen solos.</li>
+    <li><strong>Otros canales:</strong> si se suma un mail, Instagram o LinkedIn, se cargan en <code>js/data.js</code> y aparecen solos.</li>
     <li><strong>Sponsors:</strong> qué se acepta, qué no y cómo se muestran.</li>
     <li><strong>Nota manuscrita de la portada:</strong> está en ladrillo a unos 18–22 px, por debajo del tamaño de "texto grande". Pasarla a ladrillo oscuro o agrandarla para cumplir contraste.</li>
   </ul>
