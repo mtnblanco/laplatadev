@@ -175,11 +175,8 @@ a { color: inherit; }
 /* plazas y espacios abiertos con un borde crema: tapan las sendas internas y unen piezas vecinas */
 .plan__svg .park, .plan__svg .open polygon { fill: var(--cream); stroke: var(--cream); stroke-width: 34; stroke-linejoin: round; }
 .plan__svg .park--moreno { fill: var(--brick); stroke: var(--brick); }
-@media (max-width: 900px) {
-  .plan { position: relative; width: auto; height: 380px; margin: 40px calc(-1 * var(--pad)) calc(-1 * clamp(70px, 9vw, 120px));
-    --fade-x: linear-gradient(#000, #000);
-    --fade-y: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.4) 10%, rgba(0,0,0,.85) 20%, #000 28%, #000 78%, rgba(0,0,0,.6) 90%, transparent 100%); }
-}
+/* En mobile el plano no aporta y empuja el contenido: se oculta. El logo ya lo representa. */
+@media (max-width: 900px) { .plan { display: none; } }
 
 /* =========================================================
    Secciones

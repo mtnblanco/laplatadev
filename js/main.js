@@ -29,7 +29,10 @@
      Norte arriba, coordenadas en metros desde Plaza Moreno. */
   const PD = window.PLANO;
   const svg = $("#planSvg");
-  if (PD && svg) {
+  // Solo se dibuja cuando se ve (en mobile está oculto por CSS).
+  const wide = matchMedia("(min-width: 901px)");
+  const drawPlan = () => {
+    if (!wide.matches || svg.childElementCount) return;
     const [x0, y0, x1, y1] = PD.box;
     const pts = (a) => a.map((p) => p.join(",")).join(" ");
     const dPath = (a) => "M" + a.map((p) => p.join(",")).join("L");
@@ -41,7 +44,8 @@
     svg.setAttribute("viewBox", `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
     svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
     svg.innerHTML = g;
-  }
+  };
+  if (PD && svg) { drawPlan(); wide.addEventListener("change", drawPlan); }
 
   /* ---------- Encuentros ---------- */
   const ICONS = {
