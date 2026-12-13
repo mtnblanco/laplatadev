@@ -105,10 +105,21 @@
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   const burger = $(".nav__burger"), menu = $("#mobileMenu");
-  const setMenu = (open) => { burger.setAttribute("aria-expanded", open); menu.hidden = !open; document.body.style.overflow = open ? "hidden" : ""; };
+  const setMenu = (open, returnFocus = true) => {
+    burger.setAttribute("aria-expanded", open);
+    burger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    menu.hidden = !open;
+    document.body.style.overflow = open ? "hidden" : "";
+    // con el menú abierto, la página de atrás no recibe foco
+    $$("main, footer").forEach((el) => (el.inert = open));
+    if (open) $("a", menu).focus();
+    else if (returnFocus) burger.focus();
+  };
   burger.addEventListener("click", () => setMenu(menu.hidden));
-  $$("a", menu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  $$("a", menu).forEach((a) => a.addEventListener("click", () => setMenu(false, false)));
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) setMenu(false); });
+  // si la ventana se agranda con el menú abierto, se cierra (en escritorio no hay botón para cerrarlo)
+  matchMedia("(min-width: 901px)").addEventListener("change", (e) => { if (e.matches && !menu.hidden) setMenu(false, false); });
 
   const links = $$(".nav__links a");
   const io = new IntersectionObserver((ents) => ents.forEach((e) => {
