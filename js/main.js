@@ -27,12 +27,20 @@
   /* ---------- Plano de La Plata ----------
      Geometría real del casco urbano tomada de OpenStreetMap (js/plano-data.js).
      Norte arriba, coordenadas en metros desde Plaza Moreno. */
-  const PD = window.PLANO;
   const svg = $("#planSvg");
-  // Solo se dibuja cuando se ve (en mobile está oculto por CSS).
+  // Los datos (unos 200 KB) se bajan y se dibujan solo si el plano se ve: en mobile está oculto por CSS.
   const wide = matchMedia("(min-width: 901px)");
-  const drawPlan = () => {
+  let loading = null;
+  const loadPlano = () => loading || (loading = new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = svg.dataset.src; s.onload = ok; s.onerror = fail;
+    document.head.appendChild(s);
+  }));
+  const drawPlan = async () => {
     if (!wide.matches || svg.childElementCount) return;
+    try { await loadPlano(); } catch { return; }
+    const PD = window.PLANO;
+    if (!PD || svg.childElementCount) return;
     const [x0, y0, x1, y1] = PD.box;
     // Un <path> por tipo en vez de uno por calle: mismo dibujo, ~3.900 nodos menos.
     const sub = (a, close) => "M" + a.map((p) => p.join(",")).join("L") + (close ? "Z" : "");
@@ -54,8 +62,9 @@
     svg.setAttribute("viewBox", `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
     svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
     svg.innerHTML = g;
+    svg.classList.add("is-ready");
   };
-  if (PD && svg) { drawPlan(); wide.addEventListener("change", drawPlan); }
+  if (svg) { drawPlan(); wide.addEventListener("change", drawPlan); }
 
   /* ---------- Encuentros ---------- */
   const ICONS = {
