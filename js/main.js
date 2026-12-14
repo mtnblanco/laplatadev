@@ -78,7 +78,7 @@
     const copy = members.map((m) => item(m, true)).join("");
     // copia, tanda real y copia: la real arranca a la vista y siempre hay continuidad a los dos lados
     $("#members").innerHTML = `<div class="marquee__track" style="--n:${members.length}">${copy}${list}${copy}</div>`;
-    if (!reduce) marquee($("#members"), members.length);
+    if (!reduce) marquee($("#members"), members.length, copy);
   }
 
   /* ---------- Nav ---------- */
@@ -115,10 +115,18 @@
      más rápido (o para atrás); al soltar sigue con impulso y vuelve sola a su
      velocidad. El trackpad horizontal también la mueve. Con el mouse encima se
      frena para poder hacer clic, y fuera de pantalla no se anima. */
-  function marquee(box, n) {
+  function marquee(box, n, copy) {
     const track = box.firstElementChild;
-    $$("a, img", track).forEach((el) => el.setAttribute("draggable", "false"));
-    let w = track.scrollWidth / 3;                 // ancho de una tanda
+    // en pantallas grandes (html con zoom) el puntero viene en px de pantalla y la cinta en px de CSS
+    const z = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    let sets = 3, w = 0;
+    // ancho de una tanda; si la pantalla es más ancha que una tanda, se agregan copias al final
+    const measure = () => {
+      w = track.scrollWidth / sets;
+      while (w && sets < 2 + Math.ceil(box.clientWidth / w)) { track.insertAdjacentHTML("beforeend", copy); sets++; }
+      $$("a, img", track).forEach((el) => el.setAttribute("draggable", "false"));
+    };
+    measure();
     const base = () => w / (n * 3.2);             // px/s, el mismo ritmo que antes
     let x = -w, v = base(), last = performance.now();
     let hover = false, focused = false, drag = null, visible = true, moved = 0;
@@ -137,7 +145,7 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) start(); }).observe(box);
     }
-    addEventListener("resize", () => { w = track.scrollWidth / 3; wrap(); });
+    addEventListener("resize", () => { measure(); wrap(); });
 
     box.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
     box.addEventListener("pointerleave", () => { hover = false; });
@@ -147,7 +155,7 @@
       const a = e.target.closest(".member");
       if (!a) return;
       // centra el perfil con foco (puede quedar fuera del rango de wrap: a la izquierda hay una copia)
-      const left = a.getBoundingClientRect().left - track.getBoundingClientRect().left;
+      const left = (a.getBoundingClientRect().left - track.getBoundingClientRect().left) / z();
       x = box.clientWidth / 2 - left - a.offsetWidth / 2;
       track.style.transform = `translate3d(${x}px,0,0)`;
     });
@@ -159,7 +167,7 @@
     });
     box.addEventListener("pointermove", (e) => {
       if (!drag || e.pointerId !== drag.id) return;
-      const dx = e.clientX - drag.x, now = performance.now(), dt = Math.max(1, now - drag.t) / 1000;
+      const dx = (e.clientX - drag.x) / z(), now = performance.now(), dt = Math.max(1, now - drag.t) / 1000;
       moved += Math.abs(dx);
       if (moved > 6 && !box.hasPointerCapture(e.pointerId)) box.setPointerCapture(e.pointerId);
       x += dx; wrap();
