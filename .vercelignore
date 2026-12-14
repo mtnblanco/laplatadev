@@ -3,3 +3,6 @@ tools/
 discord/
 README.md
 .gitignore
+.github/
+CONTRIBUTING.md
+LICENSE
