@@ -41,7 +41,7 @@ Todos se ven iguales: los roles no tienen color y no se muestran aparte en la li
 
 ```
 **Bienvenida a La Plata Dev**
-Comunidad para devs, diseñadores y curiosos de La Plata y alrededores. Organizamos meetups, talleres y hackatones gratis para que la gente que construye cosas se conozca.
+Comunidad para devs, diseñadores y curiosos de La Plata y alrededores. Organizamos meetups, talleres, hackatones y cowork days gratis para que la gente que construye cosas se conozca.
 
 **Normas**
 1. Respeto. Sin acoso, discriminación ni agresiones.
@@ -52,4 +52,8 @@ Comunidad para devs, diseñadores y curiosos de La Plata y alrededores. Organiza
 
 **Para arrancar**
 Presentate en #presentaciones: quién sos, qué hacés y qué te interesa.
+
+**Más info**
+https://www.laplata.dev
+El sitio es de la comunidad: para sumar tu foto a la web o proponer cambios, mandá un PR en https://github.com/mtnblanco/laplatadev
 ```
