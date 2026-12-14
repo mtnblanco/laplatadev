@@ -54,7 +54,36 @@ Sitio web: laplata.dev
 
 
 ============================================================
-POST 2 (en las dos): Cowork day
+POST 2 (en las dos): Cowork day, el primer encuentro
 ============================================================
 Imagen: docs/luma/cowork-crema.png o cowork-ladrillo.png
-Link de inscripción: el de Luma.
+Completar lo que está entre corchetes.
+
+INSTAGRAM (texto del post)
+
+Primer encuentro de La Plata Dev: Cowork day 💻
+
+Traé tu compu y vení a laburar o estudiar con más gente de tecnología de La Plata. En el medio presentamos la comunidad: qué queremos hacer y cómo sumarte.
+
+📍 [lugar]
+🗓 [día] · [horario]
+💵 $10.000 en el lugar, para cubrir el espacio. La idea es que los próximos sean gratis a medida que se sumen marcas que nos apoyen.
+
+Para devs, programadores, diseñadores y curiosos. Sin nivel mínimo.
+Anotate desde el link de la bio.
+
+X
+
+Primer encuentro de La Plata Dev: Cowork day.
+
+Traé tu compu, laburá con más gente tech de La Plata y conocé la comunidad.
+
+📍 [lugar] · [día y horario]
+$10.000 en el lugar, para cubrir el espacio.
+
+Anotate: [link de Luma]
+
+(Con lugar, día y link cortos entra en los 280 caracteres.)
+
+¿Tenés una marca o empresa y querés que el próximo sea gratis? Escribinos.
+(Esta línea va como respuesta al post, en X, o al final del texto, en Instagram, si entra.)
