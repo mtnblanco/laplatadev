@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Banner de X (1500 × 500, se exporta al doble). La foto de perfil tapa abajo a la izquierda y
+     algunos teléfonos recortan arriba y abajo: el texto va a la derecha y centrado en alto.
+     "Google Chrome" --headless=new --hide-scrollbars --window-size=1500,500 --force-device-scale-factor=2 \
+       --virtual-time-budget=5000 --screenshot=redes/banner-x.png http://localhost:4377/tools/banner-x.html -->
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+  html,body{margin:0;width:1500px;height:500px;overflow:hidden;background:#f1ebe0;color:#1d1c19;font-family:"Recursive",sans-serif;font-variation-settings:"MONO" 0,"CASL" 0,"slnt" 0,"CRSV" .5}
+  .mono{font-variation-settings:"MONO" 1,"CASL" 0,"slnt" 0,"CRSV" 0}
+  .hand{font-variation-settings:"MONO" 0,"CASL" 1,"slnt" -15,"CRSV" 1}
+  svg.plan{position:absolute;left:0;top:0;width:900px;height:500px;-webkit-mask-image:linear-gradient(90deg,#000 35%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.15) 82%,transparent 100%);mask-image:linear-gradient(90deg,#000 35%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.15) 82%,transparent 100%)}
+  .txt{position:absolute;right:90px;top:50%;transform:translateY(-50%);text-align:right}
+  .kick{font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:#4a4740;display:flex;justify-content:flex-end;align-items:center;gap:12px}
+  .kick i{width:11px;height:11px;background:#c2462a;transform:rotate(45deg);display:inline-block}
+  h1{margin:14px 0 0;font-weight:900;font-size:112px;line-height:.86;letter-spacing:-.055em}
+  h1 em{font-style:normal;color:#c2462a}
+  p{margin:20px 0 0;font-size:30px;font-weight:600;color:#c2462a}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="mark" viewBox="0 0 48 48"><g fill="currentColor">
+<rect x="18" y="3" width="12" height="12" rx="1.5"/><rect x="3" y="18" width="12" height="12" rx="1.5"/>
+<rect x="33" y="18" width="12" height="12" rx="1.5"/><rect x="18" y="33" width="12" height="12" rx="1.5"/>
+<path d="M5.26 3H15v9.74ZM3 5.26 12.74 15H3Z"/><path d="M33 3h9.74L33 12.74ZM45 5.26V15h-9.74Z"/>
+<path d="M3 33h9.74L3 42.74ZM15 35.26V45H5.26Z"/><path d="M35.26 33H45v9.74ZM33 35.26 42.74 45H33Z"/></g>
+<path d="M24 16.5 31.5 24 24 31.5 16.5 24Z" fill="#c2462a"/></symbol></svg>
+<svg class="plan" id="plan"></svg>
+<div class="txt"><div class="kick mono"><i></i>Comunidad tech · La Plata</div><h1>La Plata Dev<em>.</em></h1><p class="hand">para devs, diseñadores y curiosos</p></div>
+<script src="../js/plano-data.js"></script>
+<script>
+  const svg = document.getElementById("plan");
+  if (svg) {
+    const PD = window.PLANO, [x0,y0,x1,y1] = PD.box;
+    const sub = (a,c) => "M"+a.map(q=>q.join(",")).join("L")+(c?"Z":"");
+    const ring = (a) => { let s=0; for(let i=0,n=a.length;i<n;i++){const [xa,ya]=a[i],[xb,yb]=a[(i+1)%n]; s+=xa*yb-xb*ya;} return sub(s<0?a.slice().reverse():a,true); };
+    const W = {st:17,av:36,dg:34}, st={st:[],av:[],dg:[]}; PD.streets.forEach(s=>st[s.k].push(sub(s.p)));
+    const ink = "#1d1c19", cream = "#f1ebe0";
+    let g = `<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${ink}"/>`;
+    g += Object.keys(st).map(k=>`<path d="${st[k].join("")}" fill="none" stroke="${cream}" stroke-width="${W[k]}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+    g += `<path d="${PD.parks.filter(q=>!q.m).map(q=>ring(q.p)).join("")}" fill="${cream}" stroke="${cream}" stroke-width="34" stroke-linejoin="round"/>`;
+    g += `<path d="${PD.parks.filter(q=>q.m).map(q=>ring(q.p)).join("")}" fill="#c2462a" stroke="#c2462a" stroke-width="34" stroke-linejoin="round"/>`;
+    svg.setAttribute("viewBox", "-2300 -700 4200 1400");
+    svg.setAttribute("preserveAspectRatio","xMidYMid slice"); svg.innerHTML = g;
+  }
+</script></body></html>

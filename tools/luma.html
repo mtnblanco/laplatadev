@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- Portada cuadrada para el evento en Luma (1080 × 1080, se exporta al doble).
+     Con el servidor local en la raíz del proyecto:
+     "Google Chrome" --headless=new --hide-scrollbars --window-size=1080,1080 --force-device-scale-factor=2 \
+       --virtual-time-budget=5000 --screenshot=luma.png "http://localhost:4377/tools/luma.html?v=a"
+     Variantes: ?v=a (crema con el plano) y ?v=b (ladrillo con el logo). -->
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+  html,body{margin:0;width:1080px;height:1080px;overflow:hidden;font-family:"Recursive",sans-serif;font-variation-settings:"MONO" 0,"CASL" 0,"slnt" 0,"CRSV" .5}
+  .mono{font-variation-settings:"MONO" 1,"CASL" 0,"slnt" 0,"CRSV" 0}
+  .hand{font-variation-settings:"MONO" 0,"CASL" 1,"slnt" -15,"CRSV" 1}
+  .brand{display:flex;align-items:center;gap:16px}
+  .brand svg{width:54px;height:54px}
+  .brand span{font-weight:800;font-size:30px;letter-spacing:-.02em}
+  .brand b{font-variation-settings:"MONO" 1,"CASL" 0,"slnt" 0,"CRSV" 0;font-weight:700}
+  .top{position:absolute;left:80px;right:80px;top:76px;display:flex;justify-content:space-between;align-items:center}
+  .tag{font-size:20px;letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;border-radius:8px}
+  .txt{position:absolute;left:80px;right:80px;bottom:80px}
+  .kick{font-size:22px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:14px}
+  .kick i{width:13px;height:13px;transform:rotate(45deg);display:inline-block}
+  h1{margin:22px 0 0;font-weight:900;font-size:184px;line-height:.84;letter-spacing:-.055em}
+  h1 em{font-style:normal}
+  .sub{margin:30px 0 0;font-size:46px;line-height:1.1;font-weight:600}
+  .meta{margin:40px 0 0;padding-top:26px;display:flex;gap:56px;font-size:24px}
+  .meta dt{font-size:17px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+  .meta dd{margin:0;font-weight:700}
+  /* A: crema, el plano arriba a la derecha */
+  .a{background:#f1ebe0;color:#1d1c19}
+  .a svg.plan{position:absolute;right:0;top:0;width:1080px;height:760px;-webkit-mask-image:radial-gradient(130% 120% at 100% 0,#000 28%,rgba(0,0,0,.55) 48%,rgba(0,0,0,.15) 64%,transparent 78%);mask-image:radial-gradient(130% 120% at 100% 0,#000 28%,rgba(0,0,0,.55) 48%,rgba(0,0,0,.15) 64%,transparent 78%)}
+  .a .brand{color:#1d1c19}.a .brand b{color:#c2462a}
+  .a .tag{background:#c2462a;color:#f1ebe0}
+  .a .kick{color:#4a4740}.a .kick i{background:#c2462a}
+  .a h1 em{color:#c2462a}
+  .a .sub{color:#c2462a}
+  .a .meta{border-top:2px solid #1d1c19}.a .meta dt{color:#6b675e}
+  /* B: ladrillo, como la sección Sumate, con el logo gigante */
+  .b{background:#c2462a;color:#f1ebe0}
+  .b .bigmark{position:absolute;right:-230px;top:-170px;width:820px;height:820px;color:rgba(241,235,224,.14)}
+  .b .tag{background:#f1ebe0;color:#c2462a}
+  .b .kick{color:#f6d9cf}.b .kick i{background:#f1ebe0}
+  .b h1 em{color:#1d1c19}
+  .b .sub{color:#f1ebe0}
+  .b .meta{border-top:2px solid rgba(241,235,224,.5)}.b .meta dt{color:#f6d9cf}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="mark" viewBox="0 0 48 48"><g fill="currentColor">
+<rect x="18" y="3" width="12" height="12" rx="1.5"/><rect x="3" y="18" width="12" height="12" rx="1.5"/>
+<rect x="33" y="18" width="12" height="12" rx="1.5"/><rect x="18" y="33" width="12" height="12" rx="1.5"/>
+<path d="M5.26 3H15v9.74ZM3 5.26 12.74 15H3Z"/><path d="M33 3h9.74L33 12.74ZM45 5.26V15h-9.74Z"/>
+<path d="M3 33h9.74L3 42.74ZM15 35.26V45H5.26Z"/><path d="M35.26 33H45v9.74ZM33 35.26 42.74 45H33Z"/></g>
+<path d="M24 16.5 31.5 24 24 31.5 16.5 24Z" fill="#c2462a"/></symbol></svg>
+<div id="root"></div>
+<script src="../js/plano-data.js"></script>
+<script>
+  const v = new URLSearchParams(location.search).get("v") || "a";
+  document.body.className = v;
+  const brand = `<div class="brand"><svg viewBox="0 0 48 48"><use href="#mark"/></svg><span>La Plata <b>Dev</b></span></div>`;
+  const body = `<div class="top">${brand}<div class="tag mono">$10.000 en el lugar</div></div>
+    <div class="txt"><div class="kick mono"><i></i>Encuentro de la comunidad</div>
+    <h1>Cowork<br>day<em>.</em></h1>
+    <p class="sub hand">y presentación de La Plata Dev</p>
+    <dl class="meta"><div><dt class="mono">Traé</dt><dd>Tu compu</dd></div><div><dt class="mono">Para</dt><dd>Devs, diseñadores y curiosos</dd></div><div><dt class="mono">Más info</dt><dd>laplata.dev</dd></div></dl></div>`;
+  document.getElementById("root").innerHTML = (v === "a" ? `<svg class="plan" id="plan"></svg>` : `<svg class="bigmark" viewBox="0 0 48 48"><use href="#mark"/></svg>`) + body;
+  const svg = document.getElementById("plan");
+  if (svg) {
+    const PD = window.PLANO, [x0,y0,x1,y1] = PD.box;
+    const sub = (a,c) => "M"+a.map(q=>q.join(",")).join("L")+(c?"Z":"");
+    const ring = (a) => { let s=0; for(let i=0,n=a.length;i<n;i++){const [xa,ya]=a[i],[xb,yb]=a[(i+1)%n]; s+=xa*yb-xb*ya;} return sub(s<0?a.slice().reverse():a,true); };
+    const W = {st:17,av:36,dg:34}, st={st:[],av:[],dg:[]}; PD.streets.forEach(s=>st[s.k].push(sub(s.p)));
+    const ink = "#1d1c19", cream = "#f1ebe0";
+    let g = `<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${ink}"/>`;
+    g += Object.keys(st).map(k=>`<path d="${st[k].join("")}" fill="none" stroke="${cream}" stroke-width="${W[k]}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+    g += `<path d="${PD.parks.filter(q=>!q.m).map(q=>ring(q.p)).join("")}" fill="${cream}" stroke="${cream}" stroke-width="34" stroke-linejoin="round"/>`;
+    g += `<path d="${PD.parks.filter(q=>q.m).map(q=>ring(q.p)).join("")}" fill="#c2462a" stroke="#c2462a" stroke-width="34" stroke-linejoin="round"/>`;
+    svg.setAttribute("viewBox", "-2955 -1167 4200 2956");
+    svg.setAttribute("preserveAspectRatio","xMidYMid slice"); svg.innerHTML = g;
+  }
+</script></body></html>
