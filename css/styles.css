@@ -34,6 +34,10 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+/* monitores 4K y televisores a escala 1: se agranda todo en proporción para que no quede chiquito en el medio */
+@media (min-width: 2880px) and (min-height: 1620px) { html { zoom: 1.5; } }
+@media (min-width: 3600px) and (min-height: 2000px) { html { zoom: 2; } }
+@media (min-width: 4800px) and (min-height: 2700px) { html { zoom: 2.5; } }
 body {
   margin: 0;
   background: var(--cream);
