@@ -9,7 +9,7 @@ Comunidad tech para devs, diseñadores y curiosos de La Plata y alrededores. Mee
 - [WhatsApp](https://chat.whatsapp.com/KBEIWzZVi9AJFmRHB5AY4F)
 - [Instagram](https://www.instagram.com/laplatadev/) · [X](https://x.com/laplatadev)
 
-¿Querés proponer un cambio al sitio? Abrí un issue o mandá un pull request.
+¿Querés proponer un cambio al sitio o sumarte a la lista de miembros? Mirá [cómo contribuir](CONTRIBUTING.md).
 
 ## Correrlo local
 Sitio estático (HTML, CSS y JS, sin build):
@@ -56,6 +56,9 @@ tools/                scripts para regenerar el plano, las fotos y la imagen par
 
 ## Librerías
 GSAP 3 con ScrollTrigger y SplitText, para las animaciones de entrada. Están en `assets/vendor/`, sin CDN. El scroll es el nativo del navegador.
+
+## Licencia
+El código es [MIT](LICENSE). El nombre, el logo y la identidad de La Plata Dev, y las fotos de los miembros, no están incluidos en la licencia.
 
 ---
 
