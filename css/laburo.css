@@ -9,6 +9,9 @@
 /* ---------- /laburo ---------- */
 .lab-head { margin-bottom: clamp(48px, 6vw, 80px); }
 .lab-head .title { margin: 0; }
+.lab-head__hire { margin: 20px 0 0; font-size: .9rem; }
+.lab-head__hire a { color: var(--ink-2); text-underline-offset: 3px; }
+.lab-head__hire a:hover { color: var(--ink); }
 .jobs { border-top: 2px solid var(--ink); }
 .jobs__count { display: block; padding-top: 12px; }
 .jobs__count[hidden] { display: none; }
