@@ -51,14 +51,16 @@
   <main id="top" tabindex="-1" class="page">
     <div class="wrap">
       <header class="lab-head">
+        <p class="kicker"><span class="kicker__dot"></span>Para devs, programadores y diseñadores</p>
         <h1 class="title">Bolsa de <span class="hand">trabajo</span></h1>
-        <div>
-          <p>Búsquedas de empresas que contratan gente de tecnología en La Plata o en remoto. Cada una lleva directo a cómo postularse.</p>
-          <a class="btn btn--brick" href="/laburo/publicar/">Publicar una búsqueda <span aria-hidden="true">→</span></a>
+        <p class="hero__lead">Búsquedas de empresas que contratan gente de tecnología en La Plata o en remoto. Postulate directo en cada una.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--brick" href="#busquedas">Ver búsquedas <span aria-hidden="true">→</span></a>
+          <a class="btn btn--line" href="/laburo/publicar/">Publicar una búsqueda</a>
         </div>
       </header>
 
-      <section class="jobs" aria-label="Búsquedas abiertas">
+      <section class="jobs" id="busquedas" aria-label="Búsquedas abiertas">
         <span class="k jobs__count" id="jobsCount" hidden></span>
         <div class="jobs__filter" id="jobsFilter" role="group" aria-label="Filtrar por modalidad" hidden></div>
         <div id="jobs" aria-live="polite"></div>

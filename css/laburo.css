@@ -3,14 +3,12 @@
    Usa las variables y componentes de styles.css.
    ========================================================= */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.page { padding-top: clamp(96px, 10vw, 120px); padding-bottom: clamp(64px, 8vw, 104px); }
+.page { padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(64px, 8vw, 104px); }
 .k { font-variation-settings: var(--v-mono); font-size: .75rem; color: var(--ink-2); letter-spacing: .04em; text-transform: uppercase; }
 
 /* ---------- /laburo ---------- */
-.lab-head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: clamp(40px, 5vw, 64px); }
+.lab-head { margin-bottom: clamp(48px, 6vw, 80px); }
 .lab-head .title { margin: 0; }
-.lab-head p { margin: 0 0 16px; color: var(--ink-2); max-width: 40ch; }
-
 .jobs { border-top: 2px solid var(--ink); }
 .jobs__count { display: block; padding-top: 12px; }
 .jobs__count[hidden] { display: none; }
@@ -73,8 +71,6 @@ button.btn:disabled { opacity: .6; cursor: progress; }
 .ok p { margin: 0 0 24px; color: var(--ink-2); font-size: 1.05rem; max-width: 46ch; }
 
 @media (max-width: 760px) {
-  .page { padding-top: 88px; }
-  .lab-head { grid-template-columns: 1fr; gap: 16px; }
   .job { grid-template-columns: 1fr; gap: 12px; }
   .job__go { justify-self: start; }
 }

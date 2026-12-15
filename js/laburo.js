@@ -57,7 +57,7 @@
     const pintar = (js) => {
       list.innerHTML = js.length
         ? js.map(item).join("")
-        : `<div class="empty"><h3>Por ahora no hay búsquedas abiertas</h3><p>Si tu empresa está contratando, publicá la búsqueda y aparece acá.</p></div>`;
+        : `<div class="empty"><h3>Por ahora no hay búsquedas abiertas</h3><p>Cuando una empresa publique una, aparece acá.</p></div>`;
     };
     count.textContent = abiertas.length === 1 ? "1 búsqueda abierta" : `${abiertas.length} búsquedas abiertas`;
     count.hidden = !abiertas.length;
