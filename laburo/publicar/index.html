@@ -149,6 +149,11 @@
     </symbol>
   </svg>
 
+  <script type="module">
+    // BotID de Vercel: verifica que el envío del formulario venga de una persona, sin captcha
+    import { initBotId } from "/assets/vendor/botid-client.mjs";
+    initBotId({ protect: [{ path: "/api/laburo", method: "POST" }] });
+  </script>
   <script src="/js/laburo.js?v=1797300001"></script>
 </body>
 </html>

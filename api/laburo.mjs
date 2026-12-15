@@ -3,10 +3,13 @@
    La URL del webhook vive solo en la variable DISCORD_WEBHOOK_LABURO de Vercel.
 
    Protección contra bots y abuso, en este orden:
-   1. Origen: solo se aceptan envíos hechos desde el mismo sitio.
-   2. Campo trampa y tiempo mínimo: un bot completa campos ocultos o manda en menos de 3 s.
-   3. Límite por IP: 5 envíos cada 10 minutos (en memoria; el tope duro va en el Firewall de Vercel).
+   1. BotID de Vercel (invisible, sin captcha).
+   2. Origen: solo se aceptan envíos hechos desde el mismo sitio.
+   3. Campo trampa y tiempo mínimo: un bot completa campos ocultos o manda en menos de 3 s.
+   4. Límite por IP: 5 envíos cada 10 minutos (en memoria; el tope duro va en el Firewall de Vercel).
    Además nada se publica solo: todo pasa por moderación. */
+import { checkBotId } from "botid/server";
+
 const SENIORITY = ["Pasantía", "Trainee", "Junior", "Semi senior", "Senior"];
 const MODALIDAD = ["Remoto", "Híbrido", "Presencial"];
 const PLAZOS = [7, 15, 30, 60];
@@ -87,6 +90,9 @@ function mensaje(d) {
 export async function POST(request) {
   const webhook = process.env.DISCORD_WEBHOOK_LABURO;
   if (!webhook) return json({ ok: false, error: "El formulario todavía no está configurado." }, 500);
+
+  const { isBot } = await checkBotId();
+  if (isBot) return json({ ok: false, error: "No pudimos verificar el envío. Recargá la página y probá de nuevo." }, 403);
 
   if (!mismoOrigen(request)) return json({ ok: false, error: "Envío no permitido." }, 403);
 

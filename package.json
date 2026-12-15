@@ -1,0 +1,8 @@
+{
+  "name": "laplatadev",
+  "private": true,
+  "description": "Sitio de La Plata Dev. Sin build: el sitio es estático y /api corre en Vercel.",
+  "dependencies": {
+    "botid": "1.5.15"
+  }
+}
