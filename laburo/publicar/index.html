@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Publicar una búsqueda · La Plata Dev</title>
+  <meta name="description" content="Publicá gratis una búsqueda de trabajo para desarrolladores, programadores y diseñadores en la bolsa de trabajo de La Plata Dev." />
+  <link rel="canonical" href="https://www.laplata.dev/laburo/publicar/" />
+  <meta name="theme-color" content="#f1ebe0" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="La Plata Dev" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:url" content="https://www.laplata.dev/laburo/publicar/" />
+  <meta property="og:title" content="Publicar una búsqueda · La Plata Dev" />
+  <meta property="og:description" content="Publicá gratis una búsqueda de trabajo para desarrolladores, programadores y diseñadores en la bolsa de trabajo de La Plata Dev." />
+  <meta property="og:image" content="https://www.laplata.dev/assets/img/og.jpg?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="La Plata Dev: comunidad de desarrolladores de La Plata, junto al plano de la ciudad" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@laplatadev" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/assets/img/favicon-96.png" sizes="96x96" type="image/png" />
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/assets/fonts/recursive-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/fonts.css?v=1797198920" />
+  <link rel="stylesheet" href="/css/styles.css?v=1797198921" />
+  <link rel="stylesheet" href="/css/laburo.css?v=1797300000" />
+</head>
+<body>
+  <a class="skip" href="#top">Saltar al contenido</a>
+  <header class="nav" id="nav">
+    <a href="/" class="brand" aria-label="La Plata Dev, inicio">
+      <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#mark" /></svg>
+      <span class="brand__name">La Plata <b>Dev</b></span>
+    </a>
+    <nav class="nav__links" aria-label="Secciones">
+      <a href="/">Inicio</a>
+      <a href="/laburo/" class="is-active">Bolsa de trabajo</a>
+    </nav>
+    <a href="/#sumate" class="btn btn--brick btn--sm nav__cta">Sumate</a>
+    <button class="nav__burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+  </header>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="/">Inicio</a>
+    <a href="/laburo/">Bolsa de trabajo</a>
+    <a href="/#sumate" class="btn btn--brick">Sumate a la comunidad</a>
+  </div>
+
+  <main id="top" tabindex="-1" class="page">
+    <div class="wrap">
+      <div class="pub" id="pub">
+        <a class="back" href="/laburo/">← Volver a la bolsa de trabajo</a>
+        <h1>Publicá una búsqueda</h1>
+        <p class="pub__lead">La revisamos y, si está completa, aparece en la bolsa de trabajo con el nombre de tu empresa. No hace falta crear una cuenta.</p>
+        <p class="pub__req">Todos los campos son obligatorios salvo los que dicen opcional.</p>
+
+        <form class="form" id="jobForm" novalidate>
+          <fieldset class="group">
+            <legend>La empresa</legend>
+            <label class="f"><span class="f__label">Nombre de la empresa</span><input name="empresa" autocomplete="organization" maxlength="100" required aria-describedby="err-empresa"><span class="f__error" id="err-empresa" hidden></span></label>
+            <label class="f"><span class="f__label">Sitio web o LinkedIn <small>(opcional)</small></span><input name="sitio" type="url" inputmode="url" maxlength="200" placeholder="https://" aria-describedby="err-sitio"><span class="f__error" id="err-sitio" hidden></span></label>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>El puesto</legend>
+            <label class="f"><span class="f__label">Puesto</span><input name="puesto" maxlength="100" placeholder="Ej.: desarrollador/a frontend" required aria-describedby="err-puesto"><span class="f__error" id="err-puesto" hidden></span></label>
+            <label class="f"><span class="f__label">Seniority</span><select name="seniority" required aria-describedby="err-seniority"><option value="">Elegí una opción</option><option>Pasantía</option><option>Trainee</option><option>Junior</option><option>Semi senior</option><option>Senior</option></select><span class="f__error" id="err-seniority" hidden></span></label>
+            <label class="f"><span class="f__label">Modalidad</span><select name="modalidad" required aria-describedby="err-modalidad"><option value="">Elegí una opción</option><option>Remoto</option><option>Híbrido</option><option>Presencial</option></select><span class="f__error" id="err-modalidad" hidden></span></label>
+            <label class="f"><span class="f__label">Zona <small>(opcional)</small></span><span class="f__hint" id="hint-zona">Para puestos híbridos o presenciales.</span><input name="zona" maxlength="100" placeholder="Ej.: La Plata, City Bell" aria-describedby="hint-zona"></label>
+            <label class="f"><span class="f__label">Rango salarial <small>(opcional)</small></span><span class="f__hint" id="hint-salario">Si lo completás, se muestra en la búsqueda.</span><input name="salario" maxlength="100" placeholder="Ej.: ARS 1.500.000 a 2.000.000" aria-describedby="hint-salario"></label>
+            <label class="f"><span class="f__label">Descripción <small>(opcional)</small></span><span class="f__hint" id="hint-desc">Qué va a hacer la persona y qué buscan.</span><textarea name="descripcion" maxlength="500" aria-describedby="hint-desc descCount"></textarea><span class="f__count" id="descCount" aria-live="polite">0 / 500</span></label>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>La publicación</legend>
+            <label class="f"><span class="f__label">Cómo postularse</span><span class="f__hint" id="hint-post">Un link al formulario de la empresa o un mail.</span><input name="postulacion" maxlength="200" required aria-describedby="hint-post err-postulacion"><span class="f__error" id="err-postulacion" hidden></span></label>
+            <label class="f"><span class="f__label">Tiempo publicada</span><span class="f__hint" id="hint-plazo">Después de este plazo deja de mostrarse. Si sigue abierta, la podés volver a publicar.</span><select name="plazo" required aria-describedby="hint-plazo"><option value="7">7 días</option><option value="15">15 días</option><option value="30" selected>30 días</option><option value="60">60 días</option></select></label>
+            <label class="f"><span class="f__label">Tu mail</span><span class="f__hint" id="hint-mail">No se publica. Lo usamos solo si falta algún dato.</span><input name="mail" type="email" autocomplete="email" maxlength="200" required aria-describedby="hint-mail err-mail"><span class="f__error" id="err-mail" hidden></span></label>
+          </fieldset>
+
+          <label class="trap" aria-hidden="true">No completar<input name="web" tabindex="-1" autocomplete="off"></label>
+
+          <label class="chk"><input name="confirma" type="checkbox" required aria-describedby="err-confirma"><span>Confirmo que la búsqueda es real y está abierta.</span><span class="f__error" id="err-confirma" hidden></span></label>
+
+          <div>
+            <button class="btn btn--brick" type="submit">Enviar para revisión <span aria-hidden="true">→</span></button>
+            <p class="form__status" id="formStatus" role="alert" hidden></p>
+          </div>
+        </form>
+      </div>
+
+      <div class="ok" id="ok" hidden>
+        <h1 tabindex="-1">Recibimos tu búsqueda</h1>
+        <p>La revisamos y, si está completa, aparece en la bolsa de trabajo. Si falta algún dato, te escribimos al mail que dejaste.</p>
+        <a class="btn btn--line" href="/laburo/">Ver la bolsa de trabajo</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <a href="/" class="brand brand--light">
+          <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#mark" /></svg>
+          <span class="brand__name">La Plata <b>Dev</b></span>
+        </a>
+      </div>
+      <div>
+        <p class="footer__label">Comunidad</p>
+        <a href="/#miembros">Miembros</a>
+        <a href="/#que-es">Qué hacemos</a>
+        <a href="/#encuentros">Encuentros</a>
+        <a href="/#preguntas">Preguntas</a>
+        <a href="/laburo/">Bolsa de trabajo</a>
+      </div>
+      <div>
+        <p class="footer__label">Redes</p>
+        <a href="https://discord.gg/JUj3E2jKgs" target="_blank" rel="noopener">Discord</a>
+        <a href="https://chat.whatsapp.com/KBEIWzZVi9AJFmRHB5AY4F" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.instagram.com/laplatadev/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com/laplatadev" target="_blank" rel="noopener">X</a>
+      </div>
+    </div>
+    <div class="wrap footer__bottom">
+      <span>Hecho en La Plata, Buenos Aires</span>
+    </div>
+  </footer>
+
+  <!-- Marca: nueve manzanas del casco, cortadas por las dos diagonales; en el cruce, Plaza Moreno -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 48 48">
+      <g fill="currentColor">
+        <rect x="18" y="3" width="12" height="12" rx="1.5"/><rect x="3" y="18" width="12" height="12" rx="1.5"/>
+        <rect x="33" y="18" width="12" height="12" rx="1.5"/><rect x="18" y="33" width="12" height="12" rx="1.5"/>
+        <path d="M5.26 3H15v9.74ZM3 5.26 12.74 15H3Z"/>
+        <path d="M33 3h9.74L33 12.74ZM45 5.26V15h-9.74Z"/>
+        <path d="M3 33h9.74L3 42.74ZM15 35.26V45H5.26Z"/>
+        <path d="M35.26 33H45v9.74ZM33 35.26 42.74 45H33Z"/>
+      </g>
+      <path d="M24 16.5 31.5 24 24 31.5 16.5 24Z" fill="var(--mark-accent, #c2462a)"/>
+    </symbol>
+  </svg>
+
+  <script src="/js/laburo.js?v=1797300000"></script>
+</body>
+</html>

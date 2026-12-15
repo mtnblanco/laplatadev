@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bolsa de trabajo · La Plata Dev</title>
+  <meta name="description" content="Búsquedas de trabajo para desarrolladores, programadores y diseñadores en La Plata o en remoto. Las empresas publican gratis." />
+  <link rel="canonical" href="https://www.laplata.dev/laburo/" />
+  <meta name="theme-color" content="#f1ebe0" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="La Plata Dev" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:url" content="https://www.laplata.dev/laburo/" />
+  <meta property="og:title" content="Bolsa de trabajo · La Plata Dev" />
+  <meta property="og:description" content="Búsquedas de trabajo para desarrolladores, programadores y diseñadores en La Plata o en remoto. Las empresas publican gratis." />
+  <meta property="og:image" content="https://www.laplata.dev/assets/img/og.jpg?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="La Plata Dev: comunidad de desarrolladores de La Plata, junto al plano de la ciudad" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@laplatadev" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/assets/img/favicon-96.png" sizes="96x96" type="image/png" />
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/assets/fonts/recursive-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/fonts.css?v=1797198920" />
+  <link rel="stylesheet" href="/css/styles.css?v=1797198921" />
+  <link rel="stylesheet" href="/css/laburo.css?v=1797300000" />
+</head>
+<body>
+  <a class="skip" href="#top">Saltar al contenido</a>
+  <header class="nav" id="nav">
+    <a href="/" class="brand" aria-label="La Plata Dev, inicio">
+      <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#mark" /></svg>
+      <span class="brand__name">La Plata <b>Dev</b></span>
+    </a>
+    <nav class="nav__links" aria-label="Secciones">
+      <a href="/">Inicio</a>
+      <a href="/laburo/" class="is-active" aria-current="page">Bolsa de trabajo</a>
+    </nav>
+    <a href="/#sumate" class="btn btn--brick btn--sm nav__cta">Sumate</a>
+    <button class="nav__burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+  </header>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="/">Inicio</a>
+    <a href="/laburo/" aria-current="page">Bolsa de trabajo</a>
+    <a href="/#sumate" class="btn btn--brick">Sumate a la comunidad</a>
+  </div>
+
+  <main id="top" tabindex="-1" class="page">
+    <div class="wrap">
+      <header class="lab-head">
+        <h1 class="title">Bolsa de <span class="hand">trabajo</span></h1>
+        <div>
+          <p>Búsquedas de empresas que contratan gente de tecnología en La Plata o en remoto. Cada una lleva directo a cómo postularse.</p>
+          <a class="btn btn--brick" href="/laburo/publicar/">Publicar una búsqueda <span aria-hidden="true">→</span></a>
+        </div>
+      </header>
+
+      <section class="jobs" aria-label="Búsquedas abiertas">
+        <span class="k jobs__count" id="jobsCount" hidden></span>
+        <div class="jobs__filter" id="jobsFilter" role="group" aria-label="Filtrar por modalidad" hidden></div>
+        <div id="jobs" aria-live="polite"></div>
+      </section>
+
+      <p class="aside">¿Buscás laburo? Contá qué hacés en <a href="https://discord.gg/JUj3E2jKgs" target="_blank" rel="noopener">#laburo, en el Discord de la comunidad</a>, y las empresas te escriben directo.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <a href="/" class="brand brand--light">
+          <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#mark" /></svg>
+          <span class="brand__name">La Plata <b>Dev</b></span>
+        </a>
+      </div>
+      <div>
+        <p class="footer__label">Comunidad</p>
+        <a href="/#miembros">Miembros</a>
+        <a href="/#que-es">Qué hacemos</a>
+        <a href="/#encuentros">Encuentros</a>
+        <a href="/#preguntas">Preguntas</a>
+        <a href="/laburo/">Bolsa de trabajo</a>
+      </div>
+      <div>
+        <p class="footer__label">Redes</p>
+        <a href="https://discord.gg/JUj3E2jKgs" target="_blank" rel="noopener">Discord</a>
+        <a href="https://chat.whatsapp.com/KBEIWzZVi9AJFmRHB5AY4F" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.instagram.com/laplatadev/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com/laplatadev" target="_blank" rel="noopener">X</a>
+      </div>
+    </div>
+    <div class="wrap footer__bottom">
+      <span>Hecho en La Plata, Buenos Aires</span>
+    </div>
+  </footer>
+
+  <!-- Marca: nueve manzanas del casco, cortadas por las dos diagonales; en el cruce, Plaza Moreno -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 48 48">
+      <g fill="currentColor">
+        <rect x="18" y="3" width="12" height="12" rx="1.5"/><rect x="3" y="18" width="12" height="12" rx="1.5"/>
+        <rect x="33" y="18" width="12" height="12" rx="1.5"/><rect x="18" y="33" width="12" height="12" rx="1.5"/>
+        <path d="M5.26 3H15v9.74ZM3 5.26 12.74 15H3Z"/>
+        <path d="M33 3h9.74L33 12.74ZM45 5.26V15h-9.74Z"/>
+        <path d="M3 33h9.74L3 42.74ZM15 35.26V45H5.26Z"/>
+        <path d="M35.26 33H45v9.74ZM33 35.26 42.74 45H33Z"/>
+      </g>
+      <path d="M24 16.5 31.5 24 24 31.5 16.5 24Z" fill="var(--mark-accent, #c2462a)"/>
+    </symbol>
+  </svg>
+
+  <script src="/js/laburo-data.js?v=1797300000"></script>
+  <script src="/js/laburo.js?v=1797300000"></script>
+</body>
+</html>
