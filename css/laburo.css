@@ -58,6 +58,7 @@
 .f__label { font-size: .95rem; font-weight: 650; }
 .f__label small { font-weight: 400; color: var(--ink-2); font-size: .9rem; }
 .f__hint { font-size: .85rem; color: var(--ink-2); }
+.f__hint a { color: inherit; }
 .f input, .f select, .f textarea { font: inherit; font-size: 1rem; line-height: 1.5; color: var(--ink); background: var(--paper); border: 1px solid rgba(29, 28, 25, .3); border-radius: 8px; padding: 11px 14px; width: 100%; box-sizing: border-box; }
 .f input:focus-visible, .f select:focus-visible, .f textarea:focus-visible { outline: none; border-color: var(--brick); box-shadow: 0 0 0 1px var(--brick); }
 .f input::placeholder, .f textarea::placeholder { color: var(--muted); }
