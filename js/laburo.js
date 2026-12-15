@@ -131,6 +131,7 @@
         seniority: f.seniority.value, modalidad: f.modalidad.value, zona: f.zona.value,
         salario: f.salario.value, descripcion: f.descripcion.value, postulacion: f.postulacion.value,
         plazo: Number(f.plazo.value), mail: f.mail.value, confirma: f.confirma.checked, web: f.web.value,
+        ms: Math.round(performance.now()),   // tiempo desde que se abrió la página
       };
       btn.disabled = true; btn.firstChild.textContent = "Enviando… ";
       try {

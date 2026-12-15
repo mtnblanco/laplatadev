@@ -4,13 +4,12 @@
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { join, extname, normalize } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const PORT = Number(process.env.PORT) || 4378;
-const require = createRequire(import.meta.url);
+process.env.NODE_ENV ||= "development";   // así BotID responde «persona» en local
 
 const envFile = join(root, ".env.local");
 if (existsSync(envFile)) {
@@ -26,15 +25,20 @@ createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
 
   if (url.pathname.startsWith("/api/")) {
-    const file = join(root, normalize(url.pathname).replace(/^\/+/, "") + ".js");
+    const file = join(root, normalize(url.pathname).replace(/^\/+/, "") + ".mjs");
     if (!file.startsWith(join(root, "api")) || !existsSync(file)) { res.writeHead(404).end(); return; }
+    const mod = await import(pathToFileURL(file).href + "?t=" + Date.now());
+    const handler = mod[req.method];
+    if (!handler) { res.writeHead(405, { Allow: Object.keys(mod).join(", ") }).end(); return; }
     let raw = "";
     for await (const chunk of req) raw += chunk;
-    try { req.body = raw && (req.headers["content-type"] || "").includes("json") ? JSON.parse(raw) : raw; } catch { req.body = {}; }
-    res.status = (code) => { res.statusCode = code; return res; };
-    res.json = (obj) => { res.setHeader("Content-Type", "application/json; charset=utf-8"); res.end(JSON.stringify(obj)); return res; };
-    delete require.cache[file];
-    try { await require(file)(req, res); } catch (e) { console.error(e); if (!res.headersSent) res.status(500).json({ ok: false }); }
+    const headers = new Headers();
+    for (const [k, v] of Object.entries(req.headers)) headers.set(k, Array.isArray(v) ? v.join(", ") : v);
+    const request = new Request(url.href.replace("http://localhost", `http://${req.headers.host}`), { method: req.method, headers, body: raw || undefined });
+    try {
+      const r = await handler(request);
+      res.writeHead(r.status, Object.fromEntries(r.headers)).end(Buffer.from(await r.arrayBuffer()));
+    } catch (e) { console.error(e); if (!res.headersSent) res.writeHead(500).end(); }
     console.log(req.method, url.pathname, res.statusCode);
     return;
   }

@@ -1,13 +1,18 @@
 /* Bolsa de trabajo: recibe el formulario de /laburo/publicar y lo manda al canal
    privado #moderación-laburo de Discord para revisarlo antes de publicarlo.
-   La URL del webhook vive solo en la variable DISCORD_WEBHOOK_LABURO de Vercel. */
+   La URL del webhook vive solo en la variable DISCORD_WEBHOOK_LABURO de Vercel.
 
+   Protección contra bots y abuso, en este orden:
+   1. Origen: solo se aceptan envíos hechos desde el mismo sitio.
+   2. Campo trampa y tiempo mínimo: un bot completa campos ocultos o manda en menos de 3 s.
+   3. Límite por IP: 5 envíos cada 10 minutos (en memoria; el tope duro va en el Firewall de Vercel).
+   Además nada se publica solo: todo pasa por moderación. */
 const SENIORITY = ["Pasantía", "Trainee", "Junior", "Semi senior", "Senior"];
 const MODALIDAD = ["Remoto", "Híbrido", "Presencial"];
 const PLAZOS = [7, 15, 30, 60];
 const MAX = { empresa: 100, sitio: 200, puesto: 100, zona: 100, salario: 100, descripcion: 500, postulacion: 200, mail: 200 };
+const TIEMPO_MINIMO = 3000;
 
-// Límite por IP, en memoria: alcanza para frenar envíos repetidos, no es un bloqueo duro.
 const VENTANA = 10 * 60 * 1000, TOPE = 5;
 const envios = new Map();
 const limitado = (ip) => {
@@ -18,9 +23,18 @@ const limitado = (ip) => {
   return lista.length > TOPE;
 };
 
+const json = (body, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 const texto = (v, max) => (typeof v === "string" ? v.trim().replace(/\s+/g, " ").slice(0, max) : "");
 const mailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const urlOk = (v) => { try { return ["http:", "https:"].includes(new URL(v).protocol); } catch { return false; } };
+
+// el navegador manda Origin en todo POST con fetch; tiene que ser el mismo host que recibe el pedido
+function mismoOrigen(request) {
+  const origin = request.headers.get("origin");
+  const host = request.headers.get("x-forwarded-host") || request.headers.get("host");
+  if (!origin || !host) return false;
+  try { return new URL(origin).host === host; } catch { return false; }
+}
 
 function validar(b) {
   const d = {};
@@ -70,29 +84,31 @@ function mensaje(d) {
   };
 }
 
-module.exports = async (req, res) => {
-  res.setHeader("Cache-Control", "no-store");
-  if (req.method !== "POST") { res.setHeader("Allow", "POST"); return res.status(405).json({ ok: false }); }
-
+export async function POST(request) {
   const webhook = process.env.DISCORD_WEBHOOK_LABURO;
-  if (!webhook) return res.status(500).json({ ok: false, error: "El formulario todavía no está configurado." });
+  if (!webhook) return json({ ok: false, error: "El formulario todavía no está configurado." }, 500);
 
-  const b = req.body && typeof req.body === "object" ? req.body : {};
-  // Campo trampa: las personas no lo ven; si viene completo, es un bot. Se responde como si nada.
-  if (b.web) return res.status(200).json({ ok: true });
+  if (!mismoOrigen(request)) return json({ ok: false, error: "Envío no permitido." }, 403);
 
-  const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "local";
-  if (limitado(ip)) return res.status(429).json({ ok: false, error: "Mandaste varias búsquedas seguidas. Probá de nuevo en unos minutos." });
+  let b;
+  try { b = await request.json(); } catch { return json({ ok: false, error: "Datos inválidos." }, 400); }
+  if (!b || typeof b !== "object") return json({ ok: false, error: "Datos inválidos." }, 400);
+
+  // campo trampa o enviado demasiado rápido: se responde como si nada, para no darle pistas al bot
+  if (b.web || !(Number(b.ms) >= TIEMPO_MINIMO)) return json({ ok: true });
+
+  const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "local";
+  if (limitado(ip)) return json({ ok: false, error: "Mandaste varias búsquedas seguidas. Probá de nuevo en unos minutos." }, 429);
 
   const { d, errores } = validar(b);
-  if (Object.keys(errores).length) return res.status(400).json({ ok: false, errores });
+  if (Object.keys(errores).length) return json({ ok: false, errores }, 400);
 
   try {
     const r = await fetch(webhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(mensaje(d)) });
     if (!r.ok) throw new Error(`Discord respondió ${r.status}`);
   } catch (e) {
     console.error("laburo:", e.message);
-    return res.status(502).json({ ok: false, error: "No se pudo enviar. Probá de nuevo en un rato." });
+    return json({ ok: false, error: "No se pudo enviar. Probá de nuevo en un rato." }, 502);
   }
-  return res.status(200).json({ ok: true });
-};
+  return json({ ok: true });
+}
