@@ -6,6 +6,9 @@
 .page { padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(64px, 8vw, 104px); }
 .k { font-variation-settings: var(--v-mono); font-size: .75rem; color: var(--ink-2); letter-spacing: .04em; text-transform: uppercase; }
 
+/* ---------- 404 ---------- */
+.page--404 { min-height: 60vh; }
+
 /* ---------- /laburo ---------- */
 .lab-head { margin-bottom: clamp(48px, 6vw, 80px); }
 .lab-head .title { margin: 0; }

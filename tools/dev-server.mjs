@@ -50,6 +50,8 @@ createServer(async (req, res) => {
     const body = await readFile(path);
     res.writeHead(200, { "Content-Type": TYPES[extname(path)] || "application/octet-stream", "Cache-Control": "no-store" }).end(body);
   } catch {
-    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("No encontrado");
+    // como en Vercel: si existe 404.html, se muestra esa página
+    const page = await readFile(join(root, "404.html")).catch(() => "No encontrado");
+    res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" }).end(page);
   }
 }).listen(PORT, () => console.log(`http://localhost:${PORT}`));
